@@ -21,7 +21,21 @@
 
 > 这几句话是本周项目进展，这三张截图是界面变化。帮我确认还缺什么，做一份可打开的 HTML 汇报。
 
-## 安装与设计参考
+## 复制给 Agent 安装
+
+把下面整段发给你的 Agent。它需要支持 Skills，并能写入你打算使用的环境。
+
+```text
+请帮我安装「职场汇报 HTML」Skill（work-report-html）：
+
+https://github.com/ian370752-ai/work-report-studio/tree/main/skills/work-report-html
+
+请先识别你当前运行在哪个 Agent 和哪个环境，再把整个 work-report-html 文件夹安装到这个 Agent 的用户级 Skill 目录，让我在不同项目中都能使用。保留 SKILL.md、references 和 assets 的目录结构，只安装这个 Skill，不需要创建网站或部署 GitHub Pages。
+
+如果已有同名 Skill，请先确认是同一个项目，再询问我是否更新。安装后请验证 Agent 能发现 work-report-html，并告诉我怎么调用。如果当前环境不能安装，请说明卡在哪一步，不要报成已安装。
+```
+
+## 手动安装与设计参考
 
 将 `skills/work-report-html/` 整个目录复制到支持 `SKILL.md` 的助手的技能目录，例如 Codex 项目的 `.agents/skills/`。然后在会话里用 `$work-report-html` 或直接说明汇报任务。也可让助手读取目录里的 [SKILL.md](skills/work-report-html/SKILL.md)。
 
