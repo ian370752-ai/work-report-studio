@@ -39,7 +39,7 @@ https://github.com/ian370752-ai/work-report-studio/tree/main/skills/work-report-
 
 将 `skills/work-report-html/` 整个目录复制到支持 `SKILL.md` 的助手的技能目录，例如 Codex 项目的 `.agents/skills/`。然后在会话里用 `$work-report-html` 或直接说明汇报任务。也可让助手读取目录里的 [SKILL.md](skills/work-report-html/SKILL.md)。
 
-[20 个中文设计参考](skills/work-report-html/references/design-patterns.md)涵盖飞书的首屏、Notion 的章节、即时设计的轻动效、墨刀的演示和 AntV 的图表。[画板重绘规范](skills/work-report-html/references/whiteboards.md)说明如何保留流程语义并核对来源。风格不强制统一，蓝绿只是可选方案。
+[20 个中文设计参考](skills/work-report-html/references/design-patterns.md)涵盖飞书的首屏、Notion 的章节、即时设计的轻动效、墨刀的演示和 AntV 的图表。[通用画板重绘与验收](skills/work-report-html/references/whiteboards.md)覆盖流程图、思维导图、关系图及混合画板，并要求区分内容源和视觉参考，逐条核对原图节点和连线。风格不强制统一，蓝绿只是可选方案。
 
 
 [验收量表与五个回归用例](skills/work-report-html/references/acceptance.md) · [预览改字与回传](skills/work-report-html/references/preview-editing.md)

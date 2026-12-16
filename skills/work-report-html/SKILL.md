@@ -27,7 +27,7 @@ Track the source and scope of each decision-critical figure or claim. Flag confl
 
 ## 2. Preview a representative hard part
 
-Include the real title, one representative section, and one actual difficult source component (e.g., chart, complex graph or before/after comparison) when in scope. A preview can be a conversation artifact or downloadable HTML draft, never a separate hosted page. For layout and style options see [design patterns](references/design-patterns.md). For whiteboards, read [whiteboards](references/whiteboards.md).
+Include the real title, one representative section, and one actual difficult source component (e.g., chart, complex graph or before/after comparison) when in scope. A preview can be a conversation artifact or downloadable HTML draft, never a separate hosted page. For layout and style options see [design patterns](references/design-patterns.md). For any readable whiteboard, read [whiteboards](references/whiteboards.md), distinguish the content source from visual references, and redraw using native HTML/SVG. Audit the actual redraw against source nodes, directed edges, labels and groups. Flag unresolved source details; never count them as passed.
 
 Prefer editing report text directly in the preview when supported. Before promising synchronization, verify the actual delivery surface. A standalone locally opened file does **not** send changes back to chat; provide a downloadable edit file the user can attach, or accept specific chat corrections instead. Follow [preview editing](references/preview-editing.md). Never modify the source document unless separately requested.
 
