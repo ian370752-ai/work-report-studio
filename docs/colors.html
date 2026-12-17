@@ -4,7 +4,16 @@
 @media(max-width:870px){.layout{grid-template-columns:minmax(0,1fr) 345px;gap:13px}.wrap{width:calc(100% - 27px)}.card{padding:8px}.orbs{width:32%}}
 @media(max-width:690px){.layout{grid-template-columns:1fr}.workbench{grid-row:1}.orbs{opacity:.28;right:0}.hero .wrap{padding:21px 0}.mast .wrap{height:48px}.toolbar{margin-top:3px}.specimen{margin:0 10px}.wbHead,.settings,.access,.action{padding:8px 11px}}
 @media(max-width:370px){.wrap{width:calc(100% - 18px)}.tab{padding:4px 5px}}
-</style><style id="report-studio-nav-style">.report-studio-nav{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;max-width:min(1450px,100%);margin:0 auto;padding:7px clamp(14px,4vw,55px);background:#fff;border-bottom:1px solid #e3ebf5;color:#415675;font:600 13px/1.45 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}.report-studio-nav a{padding:4px 6px;border-radius:5px;text-decoration:none;color:inherit;white-space:nowrap}.report-studio-nav a[aria-current=page]{background:#eaf2ff;color:#204eb0}.report-studio-nav a:hover{background:#edf4ff}.report-studio-nav a:focus-visible{outline:2px solid #276be9;outline-offset:2px}@media(max-width:470px){.report-studio-nav{gap:2px 5px;padding:7px 9px}.report-studio-nav a{font-size:11px;padding:3px 4px}}</style></head><body>
+</style><style id="report-studio-nav-style">.report-studio-nav{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;max-width:min(1450px,100%);margin:0 auto;padding:7px clamp(14px,4vw,55px);background:#fff;border-bottom:1px solid #e3ebf5;color:#415675;font:600 13px/1.45 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}.report-studio-nav a{padding:4px 6px;border-radius:5px;text-decoration:none;color:inherit;white-space:nowrap}.report-studio-nav a[aria-current=page]{background:#eaf2ff;color:#204eb0}.report-studio-nav a:hover{background:#edf4ff}.report-studio-nav a:focus-visible{outline:2px solid #276be9;outline-offset:2px}@media(max-width:470px){.report-studio-nav{gap:2px 5px;padding:7px 9px}.report-studio-nav a{font-size:11px;padding:3px 4px}}</style><style id="studio-embed">html.studio-embedded .report-studio-nav,html.studio-embedded body>header{display:none!important}</style>
+<script>
+(()=>{const p=new URLSearchParams(location.search),inside=p.get('embed')==='1'&&window.top!==window.self;
+ if(inside){document.documentElement.classList.add('studio-embedded');return;}
+ if(window.top===window.self&&location.protocol!=='file:'&&!p.has('standalone')){
+   const valid=["all", "rational", "editorial", "bright", "dark"];const section=valid.includes(p.get('view'))?p.get('view'):"all";
+   location.replace('./index.html#colors/'+section);
+ }
+})();
+</script></head><body>
 <header class="mast"><div class="wrap"><a class="brand" href="./index.html"><span class="mark" aria-hidden="true">汇</span> 职场汇报样例</a><a href="./index.html">返回风格画廊</a></div></header>
 <nav class="report-studio-nav" aria-label="汇报设计工具"><a href="./index.html">风格画廊</a><a href="./typography.html">字体样本馆</a><a href="./layouts.html">布局参考</a><a href="./colors.html" aria-current="page">配色实验室</a><a href="./components.html">图标与组件库</a></nav><main>
 <section class="hero"><div class="wrap"><div class="orbs" aria-hidden="true"><i style="--c:#6ea1ed;--x:13%"></i><i style="--c:#8dc8f1;--x:-5%"></i><i style="--c:#7ecbc5;--x:4%"></i><i style="--c:#a6ded6;--x:-11%"></i></div><p class="over">REPORT STUDIO / COLOR SYSTEMS</p><h1>配色实验室</h1><p class="intro">先选一套，再调主色、辅色、背景和文字。用同一个汇报样例看变化，同时核对文字是否够清楚。</p></div></section>
@@ -88,5 +97,14 @@ function format(mode){const ac=best(state.accent);if(mode==='hex')return keys.ma
 }
 for(const mode of ['css','hex'])$(mode).onclick=async()=>{const t=$('snippet');t.value=format(mode);t.dataset.type=mode;try{await navigator.clipboard.writeText(t.value);$('status').textContent='已复制 '+mode.toUpperCase()}catch{t.hidden=false;t.focus();t.select();$('status').textContent='已选中，可手动复制'}};
 render();reset();
+})();
+</script><script>
+(()=>{const p=new URLSearchParams(location.search);if(p.get('embed')!=='1'||window.top===window.self)return;
+ const mapping={"all": "全部", "rational": "理性", "editorial": "人文", "bright": "鲜明", "dark": "深色"}, buttons=[...document.querySelectorAll("[data-group]")];
+ const key=b=>b.dataset.group;const studio="colors";
+ function choose(section){if(!Object.hasOwn(mapping,section))return;const node=buttons.find(b=>key(b)===mapping[section]);if(node?.getAttribute('aria-pressed')!=='true')node?.click();}
+ for(const b of buttons)b.addEventListener('click',()=>{const section=Object.keys(mapping).find(s=>mapping[s]===key(b));if(section)window.parent.postMessage({type:'studio:changed',studio,section},'*');});
+ window.addEventListener('message',e=>{if(e.source===window.parent&&e.data?.type==='studio:section'&&e.data.studio===studio)choose(e.data.section);});
+ choose(p.get('view'));
 })();
 </script></body></html>

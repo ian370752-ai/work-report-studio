@@ -76,18 +76,17 @@ with sync_playwright() as p:
  page.goto(url)
  base_names={x['id']:x['name'] for x in json.loads((root/'examples/themes.json').read_text())}
  total=len(base_names)+len(json.loads((root/'skills/work-report-html/references/spacedesign-presets.json').read_text()))
- assert page.locator('a.style').count()==total
  categories=json.loads((root/'examples/categories.json').read_text())
- assert page.locator('details.catalog-group').count()==len(categories)
- assert page.locator('details.catalog-group[open]').count()==1
- font_entry=page.get_by_role('link',name='字体样本馆',exact=False)
- assert font_entry.get_attribute('href').endswith('/typography.html')
- assert page.get_by_role('link',name='布局参考',exact=False).get_attribute('href').endswith('/layouts.html')
- assert page.get_by_role('link',name='配色实验室',exact=False).get_attribute('href').endswith('/colors.html')
- assert page.get_by_role('link',name='图标与组件库',exact=False).get_attribute('href').endswith('/components.html')
+ assert sum(len(g['styles']) for g in categories)==total
+ assert page.locator('#groupNav .primaryLink').count()==len(categories)
+ assert page.locator('#toolNav .primaryLink').count()==4
+ assert page.locator('aside.primary').is_visible() and page.locator('aside.secondary').is_visible()
+ a=page.locator('aside.primary').bounding_box();d=page.locator('aside.secondary').bounding_box()
+ assert d['x'] >= a['x']+a['width']
  for g in categories:
-  box=page.locator('details[data-category="'+g['id']+'"]')
-  assert [a.get_attribute('href')[1:] for a in box.locator('a.style').all()]==g['styles']
+  page.locator('[data-primary="'+g['id']+'"]').click()
+  expect(page.locator('#detailTitle')).to_have_text(g['name'])
+  assert [l.get_attribute('href')[1:] for l in page.locator('#detailNav a').all()]==g['styles']
  q=page.get_by_role('searchbox')
  q.fill(base_names['forest'])
  assert page.locator('a.style:visible').count()==1
@@ -106,28 +105,41 @@ with sync_playwright() as p:
  q.fill('零匹配样例')
  assert page.locator('#empty').is_visible()
  page.get_by_role('button',name='清除搜索').click()
- assert page.locator('details.catalog-group:visible').count()==len(categories)
- assert page.locator('a.style').count()==total
  assert page.locator('a.style[aria-current]:visible').count()==1
  q.fill('工程技术')
- assert page.locator('details.catalog-group:visible').count()==1
  assert page.locator('a.style:visible').count()==len(next(g for g in categories if g['id']=='engineering')['styles'])
  page.get_by_role('button',name='清除搜索').click()
- page.reload()
- expect(page.locator('h1')).to_have_text(base_names['forest'])
+ for id,name,section in [('typography','字体样本馆','en'),('layouts','布局参考','data'),('colors','配色实验室','dark'),('components','图标与组件库','icon')]:
+  page.locator('[data-primary="'+id+'"]').click()
+  expect(page.locator('#title')).to_have_text(name)
+  assert page.locator('aside.primary').is_visible() and page.locator('aside.secondary').is_visible()
+  page.locator('[data-section="'+section+'"]').click()
+  page.wait_for_url('**/*#'+id+'/'+section)
+  assert page.locator('#studio-'+id).is_visible()
+  expect(page.locator('[data-section="'+section+'"]')).to_have_attribute('aria-current','page')
+  tool=page.frame_locator('#studio-'+id)
+  if id=='typography':
+   expect(tool.locator('[data-cat="en"]')).to_have_attribute('aria-pressed','true')
+  elif id=='layouts':
+   expect(tool.get_by_role('button',name='数据分析',exact=True)).to_have_attribute('aria-pressed','true')
+  elif id=='colors':
+   expect(tool.locator('[data-group="深色"]')).to_have_attribute('aria-pressed','true')
+  elif id=='components':
+   expect(tool.locator('button[data-filter="icon"]')).to_have_attribute('aria-pressed','true')
+ page.goto(url+'#forest');expect(page.locator('h1')).to_have_text(base_names['forest'])
  assert not errors,errors
  if not args.check_only and os.environ.get('GALLERY_QA_SCREENSHOT'):
   page.screenshot(path=os.environ['GALLERY_QA_SCREENSHOT'])
  page.close()
  page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
  page.goto(url)
- assert not page.locator('#sidebar').is_visible()
- page.get_by_role('button',name='☰ 目录').click()
- assert page.locator('#sidebar').is_visible()
- page.get_by_role('searchbox').fill('经营')
+ assert page.locator('aside.primary').is_visible() and page.locator('aside.secondary').is_visible()
+ q=page.get_by_role('searchbox');q.fill('经营')
  page.get_by_role('link',name=base_names['cobalt'],exact=False).click()
- assert not page.locator('#sidebar').is_visible()
- expect(page.locator('h1')).to_have_text(base_names['cobalt'])
+ expect(page.locator('#title')).to_have_text(base_names['cobalt'])
+ page.locator('[data-primary="typography"]').click()
+ expect(page.locator('#title')).to_have_text('字体样本馆')
+ assert page.locator('aside.primary').is_visible() and page.locator('aside.secondary').is_visible()
  assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
  # Each first-level studio is a real same-site page and needs no external assets.
  for slug,title in [('typography','字体样本馆'),('layouts','布局参考'),('colors','配色实验室'),('components','图标与组件库')]:
