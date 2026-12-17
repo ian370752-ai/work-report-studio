@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>配色实验室 · 职场汇报样例</title>
+<style>
+:root{--ink:#142642;--muted:#4e6480;--line:#dbe7f4;--blue:#235bc8;--surface:#fff;--paper:#f1f6fc;font:15px/1.55 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--paper);color-scheme:light}*{box-sizing:border-box}body{margin:0}h1,h2,h3,p{margin:0}a{color:var(--blue);text-underline-offset:3px}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2764d2;outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(1220px,calc(100% - 40px));margin:auto}.mast{background:#f9fcfff2;position:sticky;top:0;z-index:8;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.mast .wrap{height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;gap:9px;align-items:center;font-weight:720;text-decoration:none;color:var(--ink)}.mark{width:29px;height:29px;border-radius:8px;background:linear-gradient(140deg,#285ed2,#0d807d);color:white;display:grid;place-items:center;font-weight:750}.mast a:last-child{font-size:14px}.hero{background:linear-gradient(115deg,#fff 8%,#e8f2fd 68%,#d9f4ef);border-bottom:1px solid var(--line);overflow:hidden}.hero .wrap{padding:37px 0 40px;position:relative}.over{font:750 11px/1.55 ui-monospace,monospace;letter-spacing:.16em;color:#235db5;margin-bottom:6px}h1{font-size:clamp(38px,6vw,69px);line-height:1.11;margin:0 0 10px;letter-spacing:-.07em}.hero .intro{color:#415876;max-width:56ch}.orbs{position:absolute;pointer-events:none;right:2%;top:0;width:39%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:5px;transform:skewX(-9deg);opacity:.66}.orbs i{height:76%;width:21%;background:var(--c);border-radius:14px;transform:translateY(var(--x))}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,465px);gap:22px;align-items:start;padding:22px 0 38px}.catalog,.workbench{min-width:0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:7px;margin:0 0 10px}.tabs{display:flex;flex-wrap:wrap;gap:3px}.tab{border:1px solid transparent;border-radius:8px;background:none;color:#4d6382;padding:5px 9px;font-size:12px;white-space:nowrap}.tab[aria-pressed=true]{color:#164eb4;background:#fff;border-color:#cddff8;font-weight:740}.count{font-size:12px;color:var(--muted);white-space:nowrap}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{display:block;text-align:left;width:100%;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);padding:10px 11px;min-width:0}.card:hover{border-color:#87aae3}.card[aria-pressed=true]{background:#f6faff;border-color:#78a4ee;box-shadow:0 0 0 2px #3174d516}.swatches{display:flex;height:34px;border-radius:5px;overflow:hidden;margin-bottom:7px;border:1px solid #dce7f3}.swatches i{flex:1;background:var(--chip)}.swatches i:nth-child(2){flex:.65}.swatches i:nth-child(3){flex:1.15}.swatches i:nth-child(4){flex:.75}.card .label{display:flex;align-items:baseline;justify-content:space-between;gap:4px}.card .label b{font-size:14px}.card .label small,.card .use{color:#526985;font-size:11px}.card .use{display:block;margin-top:3px}.workbench{border:1px solid var(--line);background:white;border-radius:15px;overflow:hidden;box-shadow:0 12px 37px #2b4d7c13}.wbHead,.settings,.access,.action{padding:11px 14px}.wbHead h2{font-size:17px}.wbHead p,.settings p,.access p{color:var(--muted);font-size:12px}.specimen{margin:0 13px;border:1px solid #d5e1f0;border-radius:10px;overflow:hidden;background:var(--bg,#F5F9FF);color:var(--fg,#172A42);padding:12px 13px 11px}.specimen .badge{color:var(--accentfg,#fff);background:var(--accent,#2865C7);padding:3px 7px;border-radius:4px;font-size:10px;font-weight:700;display:inline-block}.specimen h3{font-size:clamp(24px,3.3vw,31px);line-height:1.2;margin-top:5px;letter-spacing:-.045em}.specimen p{font-size:12px;margin-top:3px}.bars{display:grid;gap:5px;margin:9px 0 6px;font-variant-numeric:tabular-nums}.barrow{display:grid;grid-template-columns:39px 1fr 47px;align-items:center;gap:4px;font-size:10px}.barrow i{display:block;width:var(--w);height:7px;background:var(--bar);border-radius:3px}.specimen .outcome{font-size:20px;line-height:1.1;margin:6px 0 0;font-weight:800;font-variant-numeric:tabular-nums}.specimen .outcome small{font-size:11px;font-weight:650}.settings h3,.access h3{font-size:13px;margin-bottom:4px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fields fieldset{min-width:0;border:1px solid var(--line);border-radius:7px;padding:0 5px 5px;margin:0}.fields legend{font-size:11px;color:var(--muted);padding:0 3px}.inputs{display:flex;gap:5px;align-items:center}.inputs input[type=color]{width:31px;height:25px;border:1px solid var(--line);background:#fff;border-radius:4px;padding:2px;cursor:pointer;flex:0 0 31px}.inputs input[type=text]{width:100%;min-width:0;height:25px;border:1px solid var(--line);border-radius:4px;color:#263e5e;background:#fbfdff;padding:3px 4px;font:12px ui-monospace,monospace}.inputs input[aria-invalid=true]{border-color:#c24e32;background:#fff6f3}.reset{padding:1px 5px;border:0;background:none;color:var(--blue);font-size:11px;text-decoration:underline;cursor:pointer;margin-left:auto}.sect-head{display:flex;align-items:baseline;gap:5px}.access{border-top:1px solid var(--line);background:#fbfdff}.ratios{display:grid;gap:1px;margin:5px 0 3px}.ratio{display:grid;grid-template-columns:1fr auto 68px;gap:5px;align-items:center;font-size:11px;padding:3px 0;border-bottom:1px solid #e8eff8}.ratio span:nth-child(2){font:750 12px ui-monospace,monospace}.ratio small{background:#e8f5ed;color:#14543c;text-align:center;border-radius:4px;font-size:10px;white-space:nowrap}.ratio small.low{color:#784715;background:#fff1dd}.ratio small.fail{color:#922f26;background:#ffeae7}.action{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.primary,.secondary{padding:6px 8px;border-radius:6px;font-size:12px}.primary{background:var(--blue);border:1px solid var(--blue);color:white}.secondary{background:white;border:1px solid #cfdff5;color:#255baf}.status{color:var(--muted);font-size:11px}.snippet{width:100%;height:87px;resize:vertical;font-size:11px;color:#223958;border:1px solid var(--line);border-radius:6px;padding:6px}.footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:15px 0 20px}
+@media(max-width:870px){.layout{grid-template-columns:minmax(0,1fr) 345px;gap:13px}.wrap{width:calc(100% - 27px)}.card{padding:8px}.orbs{width:32%}}
+@media(max-width:690px){.layout{grid-template-columns:1fr}.workbench{grid-row:1}.orbs{opacity:.28;right:0}.hero .wrap{padding:21px 0}.mast .wrap{height:48px}.toolbar{margin-top:3px}.specimen{margin:0 10px}.wbHead,.settings,.access,.action{padding:8px 11px}}
+@media(max-width:370px){.wrap{width:calc(100% - 18px)}.tab{padding:4px 5px}}
+</style><style id="report-studio-nav-style">.report-studio-nav{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;max-width:min(1450px,100%);margin:0 auto;padding:7px clamp(14px,4vw,55px);background:#fff;border-bottom:1px solid #e3ebf5;color:#415675;font:600 13px/1.45 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}.report-studio-nav a{padding:4px 6px;border-radius:5px;text-decoration:none;color:inherit;white-space:nowrap}.report-studio-nav a[aria-current=page]{background:#eaf2ff;color:#204eb0}.report-studio-nav a:hover{background:#edf4ff}.report-studio-nav a:focus-visible{outline:2px solid #276be9;outline-offset:2px}@media(max-width:470px){.report-studio-nav{gap:2px 5px;padding:7px 9px}.report-studio-nav a{font-size:11px;padding:3px 4px}}</style></head><body>
+<header class="mast"><div class="wrap"><a class="brand" href="./index.html"><span class="mark" aria-hidden="true">汇</span> 职场汇报样例</a><a href="./index.html">返回风格画廊</a></div></header>
+<nav class="report-studio-nav" aria-label="汇报设计工具"><a href="./index.html">风格画廊</a><a href="./typography.html">字体样本馆</a><a href="./layouts.html">布局参考</a><a href="./colors.html" aria-current="page">配色实验室</a><a href="./components.html">图标与组件库</a></nav><main>
+<section class="hero"><div class="wrap"><div class="orbs" aria-hidden="true"><i style="--c:#6ea1ed;--x:13%"></i><i style="--c:#8dc8f1;--x:-5%"></i><i style="--c:#7ecbc5;--x:4%"></i><i style="--c:#a6ded6;--x:-11%"></i></div><p class="over">REPORT STUDIO / COLOR SYSTEMS</p><h1>配色实验室</h1><p class="intro">先选一套，再调主色、辅色、背景和文字。用同一个汇报样例看变化，同时核对文字是否够清楚。</p></div></section>
+<div class="wrap layout">
+<section class="catalog" aria-label="预设配色"><div class="toolbar"><nav class="tabs" aria-label="配色筛选"><button type="button" class="tab" data-group="全部" aria-pressed="true">全部</button><button type="button" class="tab" data-group="理性" aria-pressed="false">理性</button><button type="button" class="tab" data-group="人文" aria-pressed="false">人文</button><button type="button" class="tab" data-group="鲜明" aria-pressed="false">鲜明</button><button type="button" class="tab" data-group="深色" aria-pressed="false">深色</button></nav><span id="count" class="count"></span></div><div class="cards" id="cards"></div></section>
+<aside class="workbench" aria-label="预览和调整配色">
+<div class="wbHead"><h2>实时汇报预览</h2><p id="chosen"></p></div>
+<div class="specimen" id="preview">
+<span class="badge">六周试点 · 数据复盘</span><h3>采购异常处理</h3><p>建议扩大试点，不立即全量。</p>
+<div class="outcome">48 → 29 <small>小时 · 处理中位数</small></div>
+<div class="bars" aria-label="试点与基线处理时长对照"><div class="barrow"><span>基线</span><i aria-hidden="true" style="--w:100%;--bar:var(--support)"></i><b>48 小时</b></div><div class="barrow"><span>末期</span><i aria-hidden="true" style="--w:60.42%;--bar:var(--accent)"></i><b>29 小时</b></div></div>
+<p>仅为试点前后对比，不代表改造的因果效果。</p></div>
+<div class="settings"><div class="sect-head"><h3>微调颜色</h3><button id="reset" class="reset" type="button">恢复当前预设</button></div><div class="fields" id="fields"></div><p id="inputNote">支持 #RGB 和 #RRGGBB 格式。</p></div>
+<div class="access"><h3>检查文字对比度</h3><div class="ratios" id="ratios"></div><p>WCAG 2.2 AA：普通文本 ≥ 4.5:1；大文本 ≥ 3:1（24 CSS px 或 18.67 CSS px 粗体）。文字对比度不代表整页通过无障碍验收。</p></div>
+<div class="action"><button id="css" class="primary" type="button">复制 CSS</button><button id="hex" class="secondary" type="button">复制 HEX</button><span class="status" id="status" role="status"></span><textarea class="snippet" id="snippet" readonly aria-label="复制内容" hidden></textarea></div>
+</aside></div></main>
+<footer class="footer"><div class="wrap">配色与验收在本地运行，不上传输入内容。<noscript>请启用 JavaScript 使用配色工具。</noscript></div></footer>
+<script>
+(()=>{const $=id=>document.getElementById(id);
+const raw=[
+ ['天蓝·青绿','理性','通用产品方案与项目进展','#2865C7','#138277','#F5F9FF','#172A42'],
+ ['钴蓝·雾银','理性','经营复盘、关键指标对比','#244FB5','#667F99','#F3F7FC','#16243B'],
+ ['湖蓝·石墨','理性','技术评审和过程梳理','#176581','#4E6F88','#F2F9FA','#172F3A'],
+ ['群青·冰蓝','理性','战略方向和成果总览','#233F9C','#3674AD','#F1F6FD','#192A4E'],
+ ['墨松·米纸','人文','轻量调研、季度回顾','#245849','#886127','#FFF9ED','#252C24'],
+ ['陶红·燕麦','人文','思考札记与团队叙事','#A14634','#5C7342','#FBF4E8','#342724'],
+ ['烟紫·云灰','人文','组织洞察、设计复盘','#6553A6','#3F7580','#F8F6FE','#29243E'],
+ ['葡萄·玫瑰','人文','访谈观察和编辑式案例','#7A375A','#99614F','#FFF7F7','#3D2733'],
+ ['脉橙·黛墨','鲜明','集团方向与协同推进','#AD491F','#2D6075','#FFF8F0','#332720'],
+ ['琥珀·靛蓝','鲜明','业务发布、重点里程碑','#A85410','#3B4D9B','#FFFAEB','#302718'],
+ ['莓红·海盐','鲜明','团队成果展示与活动复盘','#A03655','#217A72','#FFF7F9','#352431'],
+ ['碧橙·白瓷','鲜明','增长实验与策略陈述','#126850','#B4491E','#F6FCFA','#1E3029'],
+ ['昏蓝·冰绿','深色','工程发布、技术状态与日志','#85DBEC','#87E0AB','#101E34','#F1F7FD'],
+ ['炭夜·信号黄','深色','风险排查、性能快照','#F5D76C','#83CEFE','#181B20','#F2F4F7'],
+ ['紫夜·微光','深色','里程碑发布、专题演讲','#B8A4FF','#71D6CD','#211C3A','#F5EEFF'],
+ ['深林·铜金','深色','年度回顾与组织研究','#F0C684','#9EC9AC','#142821','#F3F7EE']
+];
+const palettes=raw.map((r,id)=>({id,name:r[0],group:r[1],fit:r[2],accent:r[3],support:r[4],bg:r[5],fg:r[6]}));
+const keys=['accent','support','bg','fg'],labels={accent:'主色',support:'辅色',bg:'背景',fg:'文字'},roles={},cards=$('cards');
+let selection=palettes[0], state={...selection}, group='全部';
+function create(t,v,cls){const e=document.createElement(t);if(v)e.textContent=v;if(cls)e.className=cls;return e}
+function normalize(v){v=v.trim().replace(/^#/,'');if(!/^([\da-f]{3}|[\da-f]{6})$/i.test(v))return null;return '#'+(v.length===3?[...v].map(x=>x+x).join(''):v).toUpperCase()}
+function luminance(hex){const v=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function ratio(a,b){const x=luminance(a),y=luminance(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function best(hex){return ratio(hex,'#FFFFFF')>ratio(hex,'#000000')?'#FFFFFF':'#000000'}
+function limits(x){return x>=4.5?['普通文本达标','']:x>=3?['仅大文本达标','low']:['不达标','fail']}
+function mark(){for(const b of cards.querySelectorAll('.card'))b.setAttribute('aria-pressed',String(+b.dataset.id===selection.id))}
+function refresh(){
+ const fgOnAccent=best(state.accent);
+ const preview=$('preview');
+ for(const k of keys)preview.style.setProperty('--'+k,state[k]);
+ preview.style.setProperty('--accentfg',fgOnAccent);
+ const modified=keys.some(k=>selection[k]!==state[k]);
+ $('chosen').textContent=selection.name+(modified?' · 已微调':'')+'｜'+selection.fit;
+ const rs=[['正文／背景',state.fg,state.bg],['主色当文字／背景',state.accent,state.bg],['主色标签／自动黑白字',fgOnAccent,state.accent]];
+ $('ratios').replaceChildren(...rs.map(([s,a,b])=>{const n=ratio(a,b),[lab,level]=limits(n),e=create('div',null,'ratio');e.append(create('span',s),create('span',(Math.floor((n+1e-10)*100)/100).toFixed(2)+' : 1'),create('small',lab,level));return e}));
+ mark();
+ if(!$('snippet').hidden){$('snippet').value=format($('snippet').dataset.type || 'css')}
+}
+function reset(){state={...selection};for(const k of keys){const {color,hex}=roles[k];color.value=state[k];hex.value=state[k];hex.removeAttribute('aria-invalid')}note();refresh()}
+function render(){
+ const p=palettes.filter(p=>group==='全部'||p.group===group);
+ $('count').textContent=p.length+' 套配色';
+ cards.replaceChildren(...p.map(item=>{const b=create('button',null,'card');b.type='button';b.dataset.id=item.id;
+ const list=create('span',null,'swatches');list.setAttribute('aria-hidden','true');for(const k of keys){const c=create('i');c.style.setProperty('--chip',item[k]);list.append(c)}
+ const label=create('span',null,'label');label.append(create('b',item.name),create('small',item.group));
+ b.append(list,label,create('span','适合：'+item.fit,'use'));b.onclick=()=>{selection=item;reset();$('status').textContent='已应用「'+item.name+'」'};return b}));
+ mark();
+}
+function note(){const invalid=keys.some(k=>roles[k].hex.getAttribute('aria-invalid')==='true');$('inputNote').textContent=invalid?'有色值格式不正确，预览仍保留上一有效颜色。':'支持 #RGB 和 #RRGGBB 格式。'}
+for(const k of keys){const field=create('fieldset'),caption=create('legend',labels[k]),line=create('div',null,'inputs'),color=create('input'),hex=create('input');
+ color.type='color';color.setAttribute('aria-label','选择'+labels[k]);hex.type='text';hex.maxLength=7;hex.spellcheck=false;hex.autocapitalize='characters';hex.setAttribute('aria-label',labels[k]+' HEX');roles[k]={color,hex};line.append(color,hex);field.append(caption,line);$('fields').append(field);
+ color.oninput=()=>{state[k]=color.value.toUpperCase();hex.value=state[k];hex.removeAttribute('aria-invalid');note();refresh()};
+ hex.oninput=()=>{const v=normalize(hex.value);if(!v){hex.setAttribute('aria-invalid','true');note();return};hex.removeAttribute('aria-invalid');state[k]=v;color.value=v;note();refresh()};
+ hex.onblur=()=>{if(normalize(hex.value))hex.value=state[k]};
+}
+$('reset').onclick=()=>{reset();$('status').textContent='已恢复预设'};
+const tabs=[...document.querySelectorAll('.tab')];tabs.forEach(b=>b.onclick=()=>{group=b.dataset.group;tabs.forEach(i=>i.setAttribute('aria-pressed',String(i===b)));render()});
+function format(mode){const ac=best(state.accent);if(mode==='hex')return keys.map(k=>labels[k]+' '+state[k]).join('\n')+'\n主色上文字 '+ac;
+ return ':root {\n  --report-accent: '+state.accent+';\n  --report-secondary: '+state.support+';\n  --report-bg: '+state.bg+';\n  --report-text: '+state.fg+';\n  --report-on-accent: '+ac+';\n}';
+}
+for(const mode of ['css','hex'])$(mode).onclick=async()=>{const t=$('snippet');t.value=format(mode);t.dataset.type=mode;try{await navigator.clipboard.writeText(t.value);$('status').textContent='已复制 '+mode.toUpperCase()}catch{t.hidden=false;t.focus();t.select();$('status').textContent='已选中，可手动复制'}};
+render();reset();
+})();
+</script></body></html>

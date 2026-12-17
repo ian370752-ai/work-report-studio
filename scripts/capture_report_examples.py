@@ -77,6 +77,17 @@ with sync_playwright() as p:
  base_names={x['id']:x['name'] for x in json.loads((root/'examples/themes.json').read_text())}
  total=len(base_names)+len(json.loads((root/'skills/work-report-html/references/spacedesign-presets.json').read_text()))
  assert page.locator('a.style').count()==total
+ categories=json.loads((root/'examples/categories.json').read_text())
+ assert page.locator('details.catalog-group').count()==len(categories)
+ assert page.locator('details.catalog-group[open]').count()==1
+ font_entry=page.get_by_role('link',name='字体样本馆',exact=False)
+ assert font_entry.get_attribute('href').endswith('/typography.html')
+ assert page.get_by_role('link',name='布局参考',exact=False).get_attribute('href').endswith('/layouts.html')
+ assert page.get_by_role('link',name='配色实验室',exact=False).get_attribute('href').endswith('/colors.html')
+ assert page.get_by_role('link',name='图标与组件库',exact=False).get_attribute('href').endswith('/components.html')
+ for g in categories:
+  box=page.locator('details[data-category="'+g['id']+'"]')
+  assert [a.get_attribute('href')[1:] for a in box.locator('a.style').all()]==g['styles']
  q=page.get_by_role('searchbox')
  q.fill(base_names['forest'])
  assert page.locator('a.style:visible').count()==1
@@ -95,7 +106,13 @@ with sync_playwright() as p:
  q.fill('零匹配样例')
  assert page.locator('#empty').is_visible()
  page.get_by_role('button',name='清除搜索').click()
- assert page.locator('a.style:visible').count()==total
+ assert page.locator('details.catalog-group:visible').count()==len(categories)
+ assert page.locator('a.style').count()==total
+ assert page.locator('a.style[aria-current]:visible').count()==1
+ q.fill('工程技术')
+ assert page.locator('details.catalog-group:visible').count()==1
+ assert page.locator('a.style:visible').count()==len(next(g for g in categories if g['id']=='engineering')['styles'])
+ page.get_by_role('button',name='清除搜索').click()
  page.reload()
  expect(page.locator('h1')).to_have_text(base_names['forest'])
  assert not errors,errors
@@ -112,5 +129,16 @@ with sync_playwright() as p:
  assert not page.locator('#sidebar').is_visible()
  expect(page.locator('h1')).to_have_text(base_names['cobalt'])
  assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
+ # Each first-level studio is a real same-site page and needs no external assets.
+ for slug,title in [('typography','字体样本馆'),('layouts','布局参考'),('colors','配色实验室'),('components','图标与组件库')]:
+  studio=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce')
+  requests=[]
+  studio.on('request',lambda request: requests.append(request.url) if request.url.startswith(('http:','https:')) else None)
+  studio.goto((root/'docs'/f'{slug}.html').as_uri())
+  assert title in studio.title(), (slug,studio.title())
+  assert studio.locator('a[href="./index.html"], a[href="index.html"]').count(), slug
+  assert studio.evaluate('document.documentElement.scrollWidth <= innerWidth'), slug
+  assert not requests,requests
+  studio.close()
  browser.close()
  print('gallery: search, empty state, desktop/mobile navigation, direct links and download passed')
