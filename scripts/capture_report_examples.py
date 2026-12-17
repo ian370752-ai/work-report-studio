@@ -74,7 +74,8 @@ with sync_playwright() as p:
  page.on('pageerror',lambda e:errors.append(str(e)))
  page.route('http**/*',lambda r:r.abort())
  page.goto(url)
- assert page.locator('a.style').count()==3
+ total=3+len(json.loads((root/'skills/work-report-html/references/spacedesign-presets.json').read_text()))
+ assert page.locator('a.style').count()==total
  q=page.get_by_role('searchbox')
  q.fill('森林')
  assert page.locator('a.style:visible').count()==1
@@ -93,7 +94,7 @@ with sync_playwright() as p:
  q.fill('零匹配样例')
  assert page.locator('#empty').is_visible()
  page.get_by_role('button',name='清除搜索').click()
- assert page.locator('a.style:visible').count()==3
+ assert page.locator('a.style:visible').count()==total
  page.reload()
  expect(page.locator('h1')).to_have_text('森林绿研究简报')
  assert not errors,errors
