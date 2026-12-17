@@ -1,0 +1,8 @@
+[
+  {"id":"clear-product","name":"轻盈产品","fit":"蓝白、轻卡片、模块化","styles":["blue-teal","feishu-download","notion","workbuddy","rain"]},
+  {"id":"decision-data","name":"数据决策","fit":"数字、证据、决策先行","styles":["cobalt","flint","quiet-blue","indigo","ribbon"]},
+  {"id":"paper-editorial","name":"纸感研究","fit":"暖纸、档案、杂志阅读","styles":["forest","claude","aesop","catalog","monocle"]},
+  {"id":"engineering","name":"工程技术","fit":"代码、节点、验证状态","styles":["vercel","codex","nothing","claude-code","night","resend"]},
+  {"id":"strategic-overview","name":"战略全景","fit":"组织版图、里程碑、多业务线","styles":["ultramarine","orange-matrix","polestar","rimowa"]},
+  {"id":"creative-narrative","name":"创意叙事","fit":"发布、作品集、视觉开场","styles":["maison","a24","trail","kinetic"]}
+]

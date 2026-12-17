@@ -77,6 +77,14 @@ with sync_playwright() as p:
  base_names={x['id']:x['name'] for x in json.loads((root/'examples/themes.json').read_text())}
  total=len(base_names)+len(json.loads((root/'skills/work-report-html/references/spacedesign-presets.json').read_text()))
  assert page.locator('a.style').count()==total
+ categories=json.loads((root/'examples/categories.json').read_text())
+ assert page.locator('details.catalog-group').count()==len(categories)
+ assert page.locator('details.catalog-group[open]').count()==1
+ font_entry=page.get_by_role('link',name='字体样本馆',exact=False)
+ assert font_entry.get_attribute('href').endswith('/typography.html')
+ for g in categories:
+  box=page.locator('details[data-category="'+g['id']+'"]')
+  assert [a.get_attribute('href')[1:] for a in box.locator('a.style').all()]==g['styles']
  q=page.get_by_role('searchbox')
  q.fill(base_names['forest'])
  assert page.locator('a.style:visible').count()==1
@@ -95,7 +103,13 @@ with sync_playwright() as p:
  q.fill('零匹配样例')
  assert page.locator('#empty').is_visible()
  page.get_by_role('button',name='清除搜索').click()
- assert page.locator('a.style:visible').count()==total
+ assert page.locator('details.catalog-group:visible').count()==len(categories)
+ assert page.locator('a.style').count()==total
+ assert page.locator('a.style[aria-current]:visible').count()==1
+ q.fill('工程技术')
+ assert page.locator('details.catalog-group:visible').count()==1
+ assert page.locator('a.style:visible').count()==len(next(g for g in categories if g['id']=='engineering')['styles'])
+ page.get_by_role('button',name='清除搜索').click()
  page.reload()
  expect(page.locator('h1')).to_have_text(base_names['forest'])
  assert not errors,errors

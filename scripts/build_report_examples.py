@@ -57,6 +57,14 @@ assert len({row['id'] for row in entries}) == len(entries), 'Duplicate styles'
 for e in entries:
  if 'prompt' not in e:
   e['prompt']=f"制作离线中文版职场汇报，采用{e['name']}。{e['description']}先确认听众、内容改写权限和数据口径，提供代表性预览，确认后导出并验收。"
+# Group IDs are navigation-only; existing style anchors remain stable.
+groups=json.loads((EX/'categories.json').read_text())
+entries_by_id={e['id']:e for e in entries}
+group_ids=[g['id'] for g in groups]
+assert len(group_ids)==len(set(group_ids)) and all(re.fullmatch(r'[a-z0-9-]+',g) for g in group_ids)
+styled=[(g,t) for g in groups for t in g['styles']]
+assert len(styled)==len(entries) and sorted(t for g,t in styled)==sorted(entries_by_id), 'Every style must be in exactly one category'
+entries=[dict(entries_by_id[t],category=g['id'],categoryName=g['name'],categoryFit=g['fit']) for g,t in styled]
 template_payload=json.dumps(source,ensure_ascii=False).replace('<','\\u003c')
 catalog=json.dumps(entries,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 template=(EX/'gallery.template.html').read_text()
@@ -70,13 +78,14 @@ def cell(value):
  return str(value).replace('\\','\\\\').replace('|','\\|').replace('\n',' ').strip()
 
 index = [
- f'**共 {len(entries)} 套风格。** 在线预览可搜索、修改风格提示词并下载当前 HTML。',
+ f'**{len(groups)} 大类、{len(entries)} 套风格。** 在线预览可跨类搜索、修改风格提示词并下载当前 HTML。',
+ f'[字体样本馆]({gallery_url}typography.html)：对照中文、英文与数字样本，并预览搭配。',
  '',
- '| 风格 | 适用场景 | 设计特点 |',
- '|:--|:--|:--|',
+ '| 一级分类 | 样例 | 适用场景 | 设计特点 |',
+ '|:--|:--|:--|:--|',
 ]
 for row in entries:
- index.append(f'| [{cell(row["name"])}]({gallery_url}#{row["id"]}) | {cell(row["fit"])} | {cell(row["description"])} |')
+ index.append(f'| {cell(row["categoryName"])} | [{cell(row["name"])}]({gallery_url}#{row["id"]}) | {cell(row["fit"])} | {cell(row["description"])} |')
 index += ['', '<details>', '<summary>展开基础样例的预览截图和源码</summary>', '']
 suffix = ['</details>', '']
 pages[EX/'README.md']='\n'.join(gallery[:4] + index + gallery[4:] + suffix)
