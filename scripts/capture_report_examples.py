@@ -78,7 +78,7 @@ with sync_playwright() as p:
  total=len(base_names)+len(json.loads((root/'skills/work-report-html/references/spacedesign-presets.json').read_text()))
  assert page.locator('a.style').count()==total
  q=page.get_by_role('searchbox')
- q.fill('森林')
+ q.fill(base_names['forest'])
  assert page.locator('a.style:visible').count()==1
  q.press('Enter')
  page.wait_for_url('**/*#forest')
