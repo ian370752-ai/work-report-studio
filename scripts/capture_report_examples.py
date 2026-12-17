@@ -1,7 +1,7 @@
 """Render three representative screenshots per theme and test the exported HTML."""
 from pathlib import Path
 import argparse, json, os
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
@@ -64,3 +64,51 @@ with sync_playwright() as p:
   print(theme['id']+': desktop/mobile, offline, navigation, graph and zoom passed')
  browser.close()
 
+
+# Test the same self-contained file published by GitHub Pages.
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN'),args=['--no-sandbox'])
+ url=(root/'docs/index.html').as_uri()
+ page=browser.new_page(viewport={'width':1440,'height':860},accept_downloads=True)
+ errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ page.route('http**/*',lambda r:r.abort())
+ page.goto(url)
+ assert page.locator('a.style').count()==3
+ q=page.get_by_role('searchbox')
+ q.fill('森林')
+ assert page.locator('a.style:visible').count()==1
+ q.press('Enter')
+ page.wait_for_url('**/*#forest')
+ expect(page.locator('h1')).to_have_text('森林绿研究简报')
+ report=page.frame_locator('#report')
+ report.locator('body.forest h1').wait_for()
+ report.get_by_role('link',name='03 执行流程').click()
+ report.get_by_role('button',name='放大',exact=True).click()
+ assert report.locator('#zoom-value').inner_text()=='125%'
+ with page.expect_download() as result:
+  page.get_by_role('link',name='下载 HTML').click()
+ assert result.value.suggested_filename=='森林绿研究简报.html'
+ assert result.value.path().read_bytes()==(root/'examples/forest/report.html').read_bytes()
+ q.fill('零匹配样例')
+ assert page.locator('#empty').is_visible()
+ page.get_by_role('button',name='清除搜索').click()
+ assert page.locator('a.style:visible').count()==3
+ page.reload()
+ expect(page.locator('h1')).to_have_text('森林绿研究简报')
+ assert not errors,errors
+ if not args.check_only and os.environ.get('GALLERY_QA_SCREENSHOT'):
+  page.screenshot(path=os.environ['GALLERY_QA_SCREENSHOT'])
+ page.close()
+ page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+ page.goto(url)
+ assert not page.locator('#sidebar').is_visible()
+ page.get_by_role('button',name='☰ 目录').click()
+ assert page.locator('#sidebar').is_visible()
+ page.get_by_role('searchbox').fill('经营')
+ page.get_by_role('link',name='钴蓝数据复盘',exact=False).click()
+ assert not page.locator('#sidebar').is_visible()
+ expect(page.locator('h1')).to_have_text('钴蓝数据复盘')
+ assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
+ browser.close()
+ print('gallery: search, empty state, desktop/mobile navigation, direct links and download passed')

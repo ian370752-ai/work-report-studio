@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['examples/**', 'scripts/*report_examples.py', 'README.md', 'skills/work-report-html/**', '.github/workflows/report-examples.yml']
+    paths: ['examples/**', 'docs/**', 'scripts/*report_examples.py', 'README.md', 'skills/work-report-html/**', '.github/workflows/report-examples.yml']
   pull_request:
-    paths: ['examples/**', 'scripts/*report_examples.py', 'README.md', 'skills/work-report-html/**', '.github/workflows/report-examples.yml']
+    paths: ['examples/**', 'docs/**', 'scripts/*report_examples.py', 'README.md', 'skills/work-report-html/**', '.github/workflows/report-examples.yml']
 permissions:
   contents: read
 jobs:

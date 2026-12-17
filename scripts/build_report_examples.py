@@ -31,16 +31,31 @@ for t in themes:
  pages[EX/ident/'report.html']=f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t['name']}｜采购异常处理试点复盘</title><style>{css}</style></head><body class="{ident}">{header}<main>{hero}{evidence}{workflow}<footer>工作样本 / 01 <span>全篇数据与流程均为虚构示例，不用于业务判断。</span></footer></main><script>{js}</script></body></html>
 '''
-gallery=['# 职场汇报 HTML 样例', '', '三套样例使用同一份虚构材料，方便比较不同视觉系统，不发布 GitHub Pages。', '']
+gallery=['# 职场汇报 HTML 样例', '', '样例使用同一份虚构材料，方便比较视觉。也可打开[在线样例目录](https://ian370752-ai.github.io/work-report-studio/)搜索和切换。', '']
 for t in themes:
  i=t['id']
  gallery += [f'### {t["name"]}', '', t['description'], '', '| 封面与决策 | 数据与正文 | 执行流程 |', '|:--:|:--:|:--:|', '| '+' | '.join(f'[![{label}]({i}/{file}.png)]({i}/{file}.png)' for label,file in [('封面','cover'),('数据','evidence'),('流程','workflow')])+' |','',f'[查看 HTML 源文件]({i}/report.html) · [下载 HTML（保存后用浏览器打开）](https://raw.githubusercontent.com/ian370752-ai/work-report-studio/main/examples/{i}/report.html)','']
 pages[EX/'README.md']='\n'.join(gallery)
+# Public Pages only receives this self-contained viewer and its explicit catalog.
+import re
+entries=[]
+for theme in themes:
+ ident=theme['id']
+ if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',ident):
+  raise SystemExit(f'Invalid sample ID: {ident}')
+ entries.append({**theme,'html':pages[EX/ident/'report.html']})
+if not entries or len({row['id'] for row in entries}) != len(entries):
+ raise SystemExit('Sample catalog must be nonempty with distinct IDs')
+catalog=json.dumps(entries,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+template=(EX/'gallery.template.html').read_text()
+assert template.count('__CATALOG__')==1
+pages[ROOT/'docs'/'index.html']=template.replace('__CATALOG__',catalog)
+
 readme=ROOT/'README.md'
 start='<!-- report-gallery:start -->'
 end='<!-- report-gallery:end -->'
 original=readme.read_text()
-block=start+'\n## 样例画廊\n\n'+'\n'.join(gallery[4:]).replace('](','](examples/').replace('(examples/https://','(https://')+'\n'+end
+block=start+'\n## 样例画廊\n\n[在线查看全部样例：左侧搜索与切换](https://ian370752-ai.github.io/work-report-studio/)\n\n'+'\n'.join(gallery[4:]).replace('](','](examples/').replace('(examples/https://','(https://')+'\n'+end
 if start in original:
  left,tail=original.split(start,1)
  right=tail.split(end,1)[1]
@@ -56,5 +71,5 @@ for file,data in pages.items():
  else:
   file.parent.mkdir(parents=True,exist_ok=True)
   file.write_text(data,encoding='utf-8')
-print(f'{len(pages)} 个 HTML 和画廊目标已'+('核对' if args.check else '生成'))
+print(f'{len(pages)} 个样例与画廊目标已'+('核对' if args.check else '生成'))
 

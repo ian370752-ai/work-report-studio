@@ -1,6 +1,6 @@
 # 职场汇报 HTML 样例
 
-三套样例使用同一份虚构材料，方便比较不同视觉系统，不发布 GitHub Pages。
+样例使用同一份虚构材料，方便比较视觉。也可打开[在线样例目录](https://ian370752-ai.github.io/work-report-studio/)搜索和切换。
 
 ### 飞书感蓝青
 

@@ -1,9 +1,11 @@
 # 职场汇报 HTML Skill
 
-发一个链接、一份文档、几句话或几张图片，助手先确认汇报需求，给你一版预览，等你确认后再交付可下载的 HTML。**这是通用 Skill，不是工作台，不需要打开独立网站，也不默认发布到 Pages。**
+发一个链接、一份文档、几句话或几张图片，助手先确认汇报需求，给你一版预览，等你确认后再交付可下载的 HTML。**这是通用 Skill，不是工作台。Pages 仅公开虚构样例，正式汇报不会自动发布。**
 
 <!-- report-gallery:start -->
 ## 样例画廊
+
+[在线查看全部样例：左侧搜索与切换](https://ian370752-ai.github.io/work-report-studio/)
 
 ### 飞书感蓝青
 
@@ -90,4 +92,4 @@ python -m playwright install chromium
 python scripts/capture_report_examples.py
 ```
 
-第一步自动生成离线 HTML 和 README 画廊；最后一步在 Chromium 验收已导出的文件并生成每套三张预览图。GitHub Actions 在相关变更时自动检查并产出 HTML／截图工件，不会部署 Pages。人确认后才提交更新后的 README 图片。
+第一步自动生成离线 HTML、README 画廊和在线样例目录（`docs/index.html`）；最后一步在 Chromium 验收已导出的文件并生成每套三张预览图。GitHub Actions 在相关变更时自动检查并产出 HTML／截图工件，不负责发布 Pages；Pages 仅从 `main /docs` 发布虚构样例。人确认后才提交更新后的 README 图片。
