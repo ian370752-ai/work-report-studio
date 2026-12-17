@@ -8,7 +8,7 @@
 [在线查看全部样例：左侧搜索与切换](https://ian370752-ai.github.io/work-report-studio/)
 
 **6 大类、29 套风格。** 在线预览可跨类搜索、修改风格提示词并下载当前 HTML。
-[字体样本馆](https://ian370752-ai.github.io/work-report-studio/#typography/zh)：对照中文、英文与数字样本，并预览搭配。
+[字体样本馆](https://ian370752-ai.github.io/work-report-studio/#typography/zh)：对照中文、英文与数字样本并预览搭配，英文和数字支持本机 Times New Roman。
 [布局参考](https://ian370752-ai.github.io/work-report-studio/#layouts/all)：查看不同页面结构、适用场景和不建议使用的情况。
 [配色实验室](https://ian370752-ai.github.io/work-report-studio/#colors/all)：试配、自定义颜色并检查文字对比度。
 [图标与组件库](https://ian370752-ai.github.io/work-report-studio/#components/all)：浏览、预览并复制常用汇报图标、组件和图表。
@@ -83,7 +83,7 @@
 
 ## 可定制风格
 
-[打开汇报样例画廊](https://ian370752-ai.github.io/work-report-studio/)，电脑端左侧两列常驻：第一列选大类或工具，第二列选具体风格或工具细项；手机端用两条常驻的横向导航。仍可跨类搜索风格、用途和颜色。每套可打开「风格提示词」自行修改，也可下载当前离线 HTML 作为下一轮优化起点。所有风格使用同一份虚构试点材料；[查看逐套设计规则、配色和提示词](skills/work-report-html/references/spacedesign-presets.json)。
+[打开汇报样例画廊](https://ian370752-ai.github.io/work-report-studio/)，电脑端左侧两列常驻：第一列选大类或工具，第二列选具体风格或工具细项。拖动每列右侧边界可收窄或拉宽，双击恢复默认宽度；手机端用两条常驻的横向导航。仍可跨类搜索风格、用途和颜色。每套可打开「风格提示词」自行修改，也可下载当前离线 HTML 作为下一轮优化起点。所有风格使用同一份虚构试点材料；[查看逐套设计规则、配色和提示词](skills/work-report-html/references/spacedesign-presets.json)。
 
 只发布公开的虚构样例，不部署用户生成的正式汇报。样例以独立的中文名称展示，并注明适用场景、设计特点和配色。
 

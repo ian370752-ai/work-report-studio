@@ -126,7 +126,24 @@ with sync_playwright() as p:
    expect(tool.locator('[data-group="深色"]')).to_have_attribute('aria-pressed','true')
   elif id=='components':
    expect(tool.locator('button[data-filter="icon"]')).to_have_attribute('aria-pressed','true')
+ second=page.get_by_role('separator',name='调整二级导航宽度')
+ first=page.get_by_role('separator',name='调整一级导航宽度')
+ original=page.locator('aside.secondary').bounding_box()['width']
+ box=second.bounding_box()
+ page.mouse.move(box['x']+box['width']/2,box['y']+box['height']/2)
+ page.mouse.down();page.mouse.move(box['x']+box['width']/2-54,box['y']+box['height']/2,steps=6);page.mouse.up()
+ changed=page.locator('aside.secondary').bounding_box()['width']
+ assert changed==original-54,(changed,original)
+ original_first=page.locator('aside.primary').bounding_box()['width']
+ first.press('ArrowRight')
+ assert page.locator('aside.primary').bounding_box()['width']==original_first+10
  page.goto(url+'#forest');expect(page.locator('h1')).to_have_text(base_names['forest'])
+ assert page.locator('aside.secondary').bounding_box()['width']==changed
+ page.reload()
+ expect(page.locator('#title')).to_have_text(base_names['forest'])
+ assert page.locator('aside.secondary').bounding_box()['width']==changed
+ second.dblclick();assert page.locator('aside.secondary').bounding_box()['width']==original
+ first.dblclick();assert page.locator('aside.primary').bounding_box()['width']==original_first
  assert not errors,errors
  if not args.check_only and os.environ.get('GALLERY_QA_SCREENSHOT'):
   page.screenshot(path=os.environ['GALLERY_QA_SCREENSHOT'])
@@ -148,6 +165,10 @@ with sync_playwright() as p:
   studio.on('request',lambda request: requests.append(request.url) if request.url.startswith(('http:','https:')) else None)
   studio.goto((root/'docs'/f'{slug}.html').as_uri())
   assert title in studio.title(), (slug,studio.title())
+  if slug=='typography':
+   samples=json.loads(studio.locator('#fonts').text_content())
+   times=[r for r in samples if r['family']=='Times New Roman']
+   assert sorted(r['cat'] for r in times)==['en','num']
   assert studio.locator('a[href="./index.html"], a[href="index.html"]').count(), slug
   assert studio.evaluate('document.documentElement.scrollWidth <= innerWidth'), slug
   assert not requests,requests
