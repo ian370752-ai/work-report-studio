@@ -19,7 +19,7 @@
 <main class="stage"><header class="top"><button class="toggle" id="toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰ 目录</button><div class="heading"><h1 id="title">职场汇报样例</h1><p id="fit"></p></div><div class="actions"><button class="pill copy-link" type="button" id="copy">复制样例链接</button><button class="pill" type="button" id="guideBtn">风格提示词</button><a class="pill primary" id="download">下载 HTML</a></div></header><div class="screen"><iframe id="report" title="职场汇报样例" sandbox="allow-scripts"></iframe></div></main></div>
 <div id="announce" class="announcement" role="status" aria-live="polite"></div>
 <noscript>请启用 JavaScript 以使用样例搜索和切换。完整 HTML 仍可从仓库的 README 下载。</noscript>
-<dialog id="guide" class="guide"><form method="dialog"><button class="pill" type="submit" style="float:right">关闭</button></form><h2 id="guideTitle">风格提示词</h2><p id="guideFit"></p><p>直接改下面的文字，再复制给你的 Agent。也可以下载当前 HTML，作为下一轮优化起点。</p><textarea id="guideText" aria-label="可编辑的风格提示词"></textarea><a id="guideSource" href="#" target="_blank" rel="noopener">原风格参考</a><div><button id="copyGuide" class="pill primary" type="button">复制当前提示词</button></div></dialog>
+<dialog id="guide" class="guide"><form method="dialog"><button class="pill" type="submit" style="float:right">关闭</button></form><h2 id="guideTitle">风格提示词</h2><p id="guideFit"></p><p id="guideDesign"></p><p>直接改下面的文字，再复制给你的 Agent。也可以下载当前 HTML，作为下一轮优化起点。</p><textarea id="guideText" aria-label="可编辑的风格提示词"></textarea><div><button id="copyGuide" class="pill primary" type="button">复制当前提示词</button></div></dialog>
 <script id="presetSource" type="application/json">__DESIGN_TEMPLATE__</script>
 <script id="catalog" type="application/json">__CATALOG__</script>
 <script>
@@ -32,15 +32,15 @@ function filter(){const words=q.value.toLowerCase().trim().split(/\s+/).filter(B
 }
 function select(){const e=entries.find(x=>'#'+x.id===location.hash)||entries[0];if(!e||selected===e)return; selected=e;
  for(const t of entries){if(t===e)t.link.setAttribute('aria-current','page');else t.link.removeAttribute('aria-current')}
- $('title').textContent=e.name;$('fit').textContent=e.fit+' · 虚构演示';f.title=e.name+'｜职场汇报';
+ $('title').textContent=e.name;$('fit').textContent=e.fit+' · '+e.description;f.title=e.name+'｜职场汇报';
  if(blob)URL.revokeObjectURL(blob);const html=e.html||pack.replace('<body data-fixed="">','<body data-fixed="'+e.id+'">').replace('<title>职场汇报风格样例</title>','<title>'+e.name+'｜职场汇报</title>');blob=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));f.src=blob;download.href=blob;download.download=e.name+'.html';document.title=e.name+'｜职场汇报样例';announce('已显示 '+e.name)
 }
-for(const [i,e] of entries.entries()){e.search=[e.id,e.name,e.fit,e.description,...e.mood,...(e.keywords||[])].join(' ').toLowerCase();const a=document.createElement('a');a.className='style';a.href='#'+e.id;
+for(const [i,e] of entries.entries()){e.search=[e.name,e.fit,e.description,...e.mood,...(e.keywords||[])].join(' ').toLowerCase();const a=document.createElement('a');a.className='style';a.href='#'+e.id;
  const n=document.createElement('span');n.className='num';n.textContent=String(i+1).padStart(2,'0');n.setAttribute('aria-hidden','true');const wrap=document.createElement('span');const strong=document.createElement('b');strong.textContent=e.name;const small=document.createElement('small');small.textContent=e.fit;wrap.append(strong,small);a.append(n,wrap);a.addEventListener('click',()=>{if($('shell').hasAttribute('data-open'))drawer(false,true)});list.append(a);e.link=a}
 q.addEventListener('input',filter);q.addEventListener('keydown',ev=>{if(ev.key==='Enter'){const a=list.querySelector('a:not([hidden])');if(a)a.click()}});$('clear').onclick=()=>{q.value='';filter();q.focus()};
 input.onclick=()=>drawer(true);$('close').onclick=()=>drawer(false,true);$('shade').onclick=()=>drawer(false,true);document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('shell').hasAttribute('data-open'))drawer(false,true)});
 $('copy').hidden=location.protocol==='file:';$('copy').onclick=async()=>{let url=new URL(location.href);url.hash=selected.id;try{await navigator.clipboard.writeText(url.href);$('copy').textContent='已复制';setTimeout(()=>$('copy').textContent='复制样例链接',1400);announce('已复制样例链接')}catch{window.prompt('复制样例链接',url.href)}};
-$('guideBtn').onclick=()=>{const e=selected;if(!e)return;$('guideTitle').textContent=e.name+' / 风格提示词';$('guideFit').textContent='适用：'+e.fit+(e.palette?'；配色：'+e.palette:'');$('guideText').value=e.prompt+'\n\n根据我提供的真实材料，先确认听众、可改范围和不可变指标。只做代表性预览；我确认后再导出离线 HTML。保留数值、单位、流程逻辑，支持减少动效，不自动发布。';$('guideSource').hidden=!e.slug;if(e.slug)$('guideSource').href=e.source||'https://spacedesign.art/styles/'+e.slug+'/';$('guide').showModal();};
+$('guideBtn').onclick=()=>{const e=selected;if(!e)return;$('guideTitle').textContent=e.name+' / 风格提示词';$('guideFit').textContent='适用：'+e.fit+(e.palette?'；配色：'+e.palette:'');$('guideText').value=e.prompt+'\n\n根据我提供的真实材料，先确认听众、可改范围和不可变指标。只做代表性预览；我确认后再导出离线 HTML。保留数值、单位、流程逻辑，支持减少动效，不自动发布。';$('guideDesign').textContent='设计：'+e.description;$('guide').showModal();};
 $('copyGuide').onclick=async()=>{const t=$('guideText');try{await navigator.clipboard.writeText(t.value);$('copyGuide').textContent='已复制';setTimeout(()=>$('copyGuide').textContent='复制当前提示词',1200)}catch{t.focus();t.select();}};
 window.addEventListener('hashchange',select);filter();select();
 })();
