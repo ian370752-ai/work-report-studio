@@ -7,7 +7,7 @@
 
 [在线查看全部样例：左侧搜索与切换](https://ian370752-ai.github.io/work-report-studio/)
 
-**共 27 套风格。** 在线预览可搜索、修改风格提示词并下载当前 HTML。
+**共 28 套风格。** 在线预览可搜索、修改风格提示词并下载当前 HTML。
 
 | 风格 | 适用场景 | 设计特点 |
 |:--|:--|:--|
@@ -38,6 +38,7 @@
 | [石墨工程录](https://ian370752-ai.github.io/work-report-studio/#codex) | 研发进度、功能交付、阶段验收 | 黑白主版和等宽清单，按需求、实现、验收呈现。 |
 | [暖砂变更簿](https://ian370752-ai.github.io/work-report-studio/#claude-code) | 技术变更、发布纪要、验收记录 | 暖砂封面搭深色记录窗，陶橙只点亮待关注项。 |
 | [静蓝求证](https://ian370752-ai.github.io/work-report-studio/#quiet-blue) | 研究结论、方案答疑、证据型决策 | 极简蓝白首屏，中央提问，下方展开结论、依据与待验证项。 |
+| [群青全景](https://ian370752-ai.github.io/work-report-studio/#ultramarine) | 年度战略、组织成果、多业务线总览 | 宽屏群青封面先讲方向，三张分区卡让读者直达战略、成果和执行。 |
 
 <details>
 <summary>展开基础样例的预览截图和源码</summary>
