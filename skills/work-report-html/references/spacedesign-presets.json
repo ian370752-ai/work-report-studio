@@ -1,0 +1,163 @@
+[
+  {
+    "id": "flint",
+    "name": "燧石引证",
+    "slug": "spark-cite-chat-web",
+    "fit": "决策复盘与证据追溯",
+    "palette": "暖白、墨蓝、燧石橙",
+    "prompt": "左侧章节，中央结论，右侧证据；用暖白与宋体增强阅读感，橙色只给编号和引用状态，点击能回溯证据。"
+  },
+  {
+    "id": "catalog",
+    "name": "图书馆卡片",
+    "slug": "card-catalog-help-web",
+    "fit": "归档沉淀与知识分享",
+    "palette": "阅览室绿、牛皮纸、黄铜",
+    "prompt": "用墨绿首页、木质抽屉、纸卡和编号。搜索后让命中的卡片轻抬，空结果有清楚提示，保留无动效浏览。"
+  },
+  {
+    "id": "rain",
+    "name": "彩虹分类",
+    "slug": "rebound-docs-web",
+    "fit": "技术方案与章节导航",
+    "palette": "冷白、天蓝、分组色",
+    "prompt": "冷白三栏、白卡和天蓝焦点，彩虹色只做章节分类。用可拖动周次对照把技术交互转成数据阅读。"
+  },
+  {
+    "id": "night",
+    "name": "深海荧光",
+    "slug": "night-shore-dev-web",
+    "fit": "研发成果与过程复盘",
+    "palette": "深海蓝、荧光绿",
+    "prompt": "深海蓝底，荧光绿只标节点和正在看的数字。将提交图改为交付或处理时序，点击节点说明依据。"
+  },
+  {
+    "id": "maison",
+    "name": "巴黎成衣",
+    "slug": "maison-look-ring-web",
+    "fit": "数据改版与前后对照",
+    "palette": "象牙白、巴黎蓝",
+    "prompt": "用宋体与 Didot 混排、暖米色和巴黎蓝，把换装台改成基线／试点切换，数值随视图同步。"
+  },
+  {
+    "id": "indigo",
+    "name": "靛紫极速",
+    "slug": "superhuman-indigo-web",
+    "fit": "效率复盘与高层摘要",
+    "palette": "深靛紫、淡紫、暖白",
+    "prompt": "深靛紫封面衬暖白摘要面板，决策、数据和风险可切换；用数字快捷键，正文切回暖白，避免假装实际收件箱。"
+  },
+  {
+    "id": "ribbon",
+    "name": "流动丝带",
+    "slug": "stripe-site-web",
+    "fit": "跨团队产品与业务方案",
+    "palette": "海军蓝、蓝紫、青色",
+    "prompt": "只在封面边缘使用斜向丝带，主要内容大量留白，关键指标在独立白卡明确注明期间、单位和数据口径。"
+  },
+  {
+    "id": "trail",
+    "name": "摄影拖尾",
+    "slug": "image-trail-studio-web",
+    "fit": "作品集与案例讲述",
+    "palette": "米灰、近黑、信号红",
+    "prompt": "黑白大字封面与单个红色圆点，指针只在封面生成有限的证据缩略卡，不遮挡正式数据。触屏和减少动态效果无拖尾。"
+  },
+  {
+    "id": "notion",
+    "name": "Notion 暖白协作",
+    "slug": "notion-site-web",
+    "fit": "协作与项目同步",
+    "palette": "白、暖灰、蓝",
+    "prompt": "先以结论块开场，再用文档／任务两种视图组织相同事项。使用暖灰底、白色模块与少量蓝色动作，避免装饰性渐变。"
+  },
+  {
+    "id": "claude",
+    "name": "Claude 暖陶纸感",
+    "slug": "claude-site-web",
+    "fit": "研究汇报与深度决策",
+    "palette": "米白、陶红、深绿",
+    "prompt": "以有留白的宋体标题开场，把结论、证据和限制做成三张独立白卡。陶红只强调下一步，论证链用低幅入场。"
+  },
+  {
+    "id": "resend",
+    "name": "Resend 黑曜石 API",
+    "slug": "resend-site-web",
+    "fit": "研发状态与上线复盘",
+    "palette": "黑、银白、翡翠绿",
+    "prompt": "黑底银白标题，翡翠绿仅作状态；将日志、结构化产物与时效曲线并列，日志必须标演示或真实来源。"
+  },
+  {
+    "id": "vercel",
+    "name": "Vercel 极简几何",
+    "slug": "vercel-site-web",
+    "fit": "架构评审与工程设计",
+    "palette": "黑白、少量状态蓝",
+    "prompt": "使用黑白建筑网格和细边框，把数据、分流与交付拆成工程模块；用少量蓝绿标识流程状态，避免阴影和满屏动效。"
+  },
+  {
+    "id": "a24",
+    "name": "A24 独立电影画廊",
+    "slug": "a24-cinema-web",
+    "fit": "项目案例与故事型复盘",
+    "palette": "黑、白、少量哑金",
+    "prompt": "先用宽画幅案例封面给出故事结论，再用海报式目录分章；信息区直角无阴影，并提供静态阅读。"
+  },
+  {
+    "id": "polestar",
+    "name": "Polestar 极星",
+    "slug": "polestar-ev-web",
+    "fit": "性能里程碑与指标对照",
+    "palette": "冷灰、黑、少量橙",
+    "prompt": "以冷灰画布、直角、细线和大号等宽数字展示指标，把时效、分派、结案并排；橙只作简短方向提示。"
+  },
+  {
+    "id": "rimowa",
+    "name": "RIMOWA 银白旅行",
+    "slug": "rimowa-luggage-web",
+    "fit": "交付全景与精品项目展示",
+    "palette": "银白、石墨灰",
+    "prompt": "用浅银竖槽、宽字距标签和建筑尺度留白设计；把阶段交付做成编号卡，不使用营销渐变或阴影。"
+  },
+  {
+    "id": "nothing",
+    "name": "Nothing 点阵科技",
+    "slug": "nothing-tech-web",
+    "fit": "功能发布与技术规格",
+    "palette": "浅灰、黑、信号红",
+    "prompt": "灰白点阵、黑色等宽标题、信号红仅用于关键状态；用模块化规格页和可切换流程档案替代电子产品目录。"
+  },
+  {
+    "id": "monocle",
+    "name": "Monocle 全球杂志",
+    "slug": "monocle-magazine-web",
+    "fit": "月报与业务观察",
+    "palette": "新闻纸白、黑、报刊黄",
+    "prompt": "用黄色期刊横条、宋体刊头与竖线分栏；每栏先给发现标题，再给一条证据，不做卡片堆砌。"
+  },
+  {
+    "id": "aesop",
+    "name": "Aesop 植物实验室",
+    "slug": "aesop-botanical-web",
+    "fit": "研究、运营与策略简报",
+    "palette": "亚麻白、炭棕",
+    "prompt": "用亚麻白与炭棕，左侧放短论点，右侧用干净的研究图版；直角细线、不加渐变，留白代替装饰。"
+  },
+  {
+    "id": "kinetic",
+    "name": "动态大字",
+    "slug": "kinetic-type-agency-web",
+    "fit": "观点开场与战略提案",
+    "palette": "纯黑、暖白、信号橙",
+    "prompt": "用暖白实字、描边英文和一处信号橙成三层标题，正文不动。动效只给封面，降动效模式下完整保留可读内容。"
+  },
+  {
+    "id": "feishu-download",
+    "name": "飞书下载页 · 交付总览",
+    "slug": "下载飞书-app-及桌面客户端-飞书官网",
+    "source": "https://www.feishu.cn/download",
+    "fit": "项目交付与汇报材料入口",
+    "palette": "天蓝、冷白、墨蓝",
+    "prompt": "参考飞书官方下载页的交付入口组织，制作居中标题、天蓝白底和一组轻量卡片。分别带到决策摘要、指标证据、执行流程；不要添加无效下载按钮或虚构资产。SpaceDesign 此 slug 的公开规范未核实，应标明基于飞书官网公开页面改编。"
+  }
+]
