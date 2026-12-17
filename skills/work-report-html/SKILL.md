@@ -27,6 +27,8 @@ Track the source and scope of each decision-critical figure or claim. Flag confl
 
 ## 2. Preview a representative hard part
 
+When the visual direction is still open, shortlist up to three distinct options automatically based on audience, purpose, desired mood and information density. Use the same real title and hard section for all previews, then let the user pick; if they already gave a clear style, make one preview. Use the [style selection guide](references/style-selection.md). Never fill the real report with example copy or figures.
+
 Include the real title, one representative section, and one actual difficult source component (e.g., chart, complex graph or before/after comparison) when in scope. A preview can be a conversation artifact or downloadable HTML draft, never a separate hosted page. For layout and style options see [design patterns](references/design-patterns.md). For any readable whiteboard, read [whiteboards](references/whiteboards.md), distinguish the content source from visual references, and redraw using native HTML/SVG. Audit the actual redraw against source nodes, directed edges, labels and groups. Flag unresolved source details; never count them as passed.
 
 Prefer editing report text directly in the preview when supported. Before promising synchronization, verify the actual delivery surface. A standalone locally opened file does **not** send changes back to chat; provide a downloadable edit file the user can attach, or accept specific chat corrections instead. Follow [preview editing](references/preview-editing.md). Never modify the source document unless separately requested.

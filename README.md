@@ -2,6 +2,41 @@
 
 发一个链接、一份文档、几句话或几张图片，助手先确认汇报需求，给你一版预览，等你确认后再交付可下载的 HTML。**这是通用 Skill，不是工作台，不需要打开独立网站，也不默认发布到 Pages。**
 
+<!-- report-gallery:start -->
+## 样例画廊
+
+### 飞书感蓝青
+
+蓝青双色强调、侧栏目录和轻卡片。适合同时交代决策、流程和上线安排。
+
+| 封面与决策 | 数据与正文 | 执行流程 |
+|:--:|:--:|:--:|
+| [![封面](examples/blue-teal/cover.png)](examples/blue-teal/cover.png) | [![数据](examples/blue-teal/evidence.png)](examples/blue-teal/evidence.png) | [![流程](examples/blue-teal/workflow.png)](examples/blue-teal/workflow.png) |
+
+[查看 HTML 源文件](examples/blue-teal/report.html) · [下载 HTML（保存后用浏览器打开）](https://raw.githubusercontent.com/ian370752-ai/work-report-studio/main/examples/blue-teal/report.html)
+
+### 钴蓝数据复盘
+
+网格纸与高对比钴蓝把数据提到首屏，方便比较前后变化与判断阈值。
+
+| 封面与决策 | 数据与正文 | 执行流程 |
+|:--:|:--:|:--:|
+| [![封面](examples/cobalt/cover.png)](examples/cobalt/cover.png) | [![数据](examples/cobalt/evidence.png)](examples/cobalt/evidence.png) | [![流程](examples/cobalt/workflow.png)](examples/cobalt/workflow.png) |
+
+[查看 HTML 源文件](examples/cobalt/report.html) · [下载 HTML（保存后用浏览器打开）](https://raw.githubusercontent.com/ian370752-ai/work-report-studio/main/examples/cobalt/report.html)
+
+### 森林绿研究简报
+
+深森林绿封面和暖纸正文，靠编号、细线与正文对照建立阅读节奏。
+
+| 封面与决策 | 数据与正文 | 执行流程 |
+|:--:|:--:|:--:|
+| [![封面](examples/forest/cover.png)](examples/forest/cover.png) | [![数据](examples/forest/evidence.png)](examples/forest/evidence.png) | [![流程](examples/forest/workflow.png)](examples/forest/workflow.png) |
+
+[查看 HTML 源文件](examples/forest/report.html) · [下载 HTML（保存后用浏览器打开）](https://raw.githubusercontent.com/ian370752-ai/work-report-studio/main/examples/forest/report.html)
+
+<!-- report-gallery:end -->
+
 ## 三种内容处理方式
 
 - **只改设计**：保留原文、数字和章节顺序，只改视觉。
@@ -43,3 +78,16 @@ https://github.com/ian370752-ai/work-report-studio/tree/main/skills/work-report-
 
 
 [验收量表与五个回归用例](skills/work-report-html/references/acceptance.md) · [预览改字与回传](skills/work-report-html/references/preview-editing.md)
+
+## 维护样例画廊
+
+样例用同一份虚构材料。更新 `examples/themes.json`、样式或示例数据后执行：
+
+```bash
+python scripts/build_report_examples.py
+python -m pip install playwright==1.56.0
+python -m playwright install chromium
+python scripts/capture_report_examples.py
+```
+
+第一步自动生成离线 HTML 和 README 画廊；最后一步在 Chromium 验收已导出的文件并生成每套三张预览图。GitHub Actions 在相关变更时自动检查并产出 HTML／截图工件，不会部署 Pages。人确认后才提交更新后的 README 图片。
