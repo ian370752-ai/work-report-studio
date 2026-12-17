@@ -35,7 +35,6 @@ gallery=['# 职场汇报 HTML 样例', '', '样例使用同一份虚构材料，
 for t in themes:
  i=t['id']
  gallery += [f'### {t["name"]}', '', t['description'], '', '| 封面与决策 | 数据与正文 | 执行流程 |', '|:--:|:--:|:--:|', '| '+' | '.join(f'[![{label}]({i}/{file}.png)]({i}/{file}.png)' for label,file in [('封面','cover'),('数据','evidence'),('流程','workflow')])+' |','',f'[查看 HTML 源文件]({i}/report.html) · [下载 HTML（保存后用浏览器打开）](https://raw.githubusercontent.com/ian370752-ai/work-report-studio/main/examples/{i}/report.html)','']
-pages[EX/'README.md']='\n'.join(gallery)
 # Public Pages only receives this self-contained viewer and its explicit catalog.
 import re
 entries=[]
@@ -65,11 +64,30 @@ assert template.count('__CATALOG__')==1
 assert template.count('__DESIGN_TEMPLATE__')==1
 pages[ROOT/'docs'/'index.html']=template.replace('__CATALOG__',catalog).replace('__DESIGN_TEMPLATE__',template_payload)
 
+# Build both README indexes from the exact entries shipped to the gallery.
+gallery_url = 'https://ian370752-ai.github.io/work-report-studio/'
+def cell(value):
+ return str(value).replace('\\','\\\\').replace('|','\\|').replace('\n',' ').strip()
+
+index = [
+ f'**共 {len(entries)} 套风格。** 在线预览可搜索、修改风格提示词并下载当前 HTML。',
+ '',
+ '| 样例 | 适用场景 |',
+ '|:--|:--|',
+]
+for row in entries:
+ index.append(f'| [{cell(row["name"])}]({gallery_url}#{row["id"]}) | {cell(row["fit"])} |')
+index += ['', '<details>', '<summary>展开基础样例的预览截图和源码</summary>', '']
+suffix = ['</details>', '']
+pages[EX/'README.md']='\n'.join(gallery[:4] + index + gallery[4:] + suffix)
+
 readme=ROOT/'README.md'
 start='<!-- report-gallery:start -->'
 end='<!-- report-gallery:end -->'
 original=readme.read_text()
-block=start+'\n## 样例画廊\n\n[在线查看全部样例：左侧搜索与切换](https://ian370752-ai.github.io/work-report-studio/)\n\n'+'\n'.join(gallery[4:]).replace('](','](examples/').replace('(examples/https://','(https://')+'\n'+end
+base_previews = '\n'.join(gallery[4:]).replace('](','](examples/').replace('(examples/https://','(https://')
+block = (start + f'\n## 样例画廊\n\n[在线查看全部样例：左侧搜索与切换]({gallery_url})\n\n'
+         + '\n'.join(index) + '\n' + base_previews + '\n' + '\n'.join(suffix) + end)
 if start in original:
  left,tail=original.split(start,1)
  right=tail.split(end,1)[1]

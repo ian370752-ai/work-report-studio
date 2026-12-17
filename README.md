@@ -7,6 +7,40 @@
 
 [在线查看全部样例：左侧搜索与切换](https://ian370752-ai.github.io/work-report-studio/)
 
+**共 26 套风格。** 在线预览可搜索、修改风格提示词并下载当前 HTML。
+
+| 样例 | 适用场景 |
+|:--|:--|
+| [飞书感蓝青](https://ian370752-ai.github.io/work-report-studio/#blue-teal) | 产品方案 / 项目进展 |
+| [钴蓝数据复盘](https://ian370752-ai.github.io/work-report-studio/#cobalt) | 经营复盘 / 增长实验 |
+| [森林绿研究简报](https://ian370752-ai.github.io/work-report-studio/#forest) | 调研结论 / 季度回顾 |
+| [燧石引证](https://ian370752-ai.github.io/work-report-studio/#flint) | 决策复盘与证据追溯 |
+| [图书馆卡片](https://ian370752-ai.github.io/work-report-studio/#catalog) | 归档沉淀与知识分享 |
+| [彩虹分类](https://ian370752-ai.github.io/work-report-studio/#rain) | 技术方案与章节导航 |
+| [深海荧光](https://ian370752-ai.github.io/work-report-studio/#night) | 研发成果与过程复盘 |
+| [巴黎成衣](https://ian370752-ai.github.io/work-report-studio/#maison) | 数据改版与前后对照 |
+| [靛紫极速](https://ian370752-ai.github.io/work-report-studio/#indigo) | 效率复盘与高层摘要 |
+| [流动丝带](https://ian370752-ai.github.io/work-report-studio/#ribbon) | 跨团队产品与业务方案 |
+| [摄影拖尾](https://ian370752-ai.github.io/work-report-studio/#trail) | 作品集与案例讲述 |
+| [Notion 暖白协作](https://ian370752-ai.github.io/work-report-studio/#notion) | 协作与项目同步 |
+| [Claude 暖陶纸感](https://ian370752-ai.github.io/work-report-studio/#claude) | 研究汇报与深度决策 |
+| [Resend 黑曜石 API](https://ian370752-ai.github.io/work-report-studio/#resend) | 研发状态与上线复盘 |
+| [Vercel 极简几何](https://ian370752-ai.github.io/work-report-studio/#vercel) | 架构评审与工程设计 |
+| [A24 独立电影画廊](https://ian370752-ai.github.io/work-report-studio/#a24) | 项目案例与故事型复盘 |
+| [Polestar 极星](https://ian370752-ai.github.io/work-report-studio/#polestar) | 性能里程碑与指标对照 |
+| [RIMOWA 银白旅行](https://ian370752-ai.github.io/work-report-studio/#rimowa) | 交付全景与精品项目展示 |
+| [Nothing 点阵科技](https://ian370752-ai.github.io/work-report-studio/#nothing) | 功能发布与技术规格 |
+| [Monocle 全球杂志](https://ian370752-ai.github.io/work-report-studio/#monocle) | 月报与业务观察 |
+| [Aesop 植物实验室](https://ian370752-ai.github.io/work-report-studio/#aesop) | 研究、运营与策略简报 |
+| [动态大字](https://ian370752-ai.github.io/work-report-studio/#kinetic) | 观点开场与战略提案 |
+| [飞书下载页 · 交付总览](https://ian370752-ai.github.io/work-report-studio/#feishu-download) | 项目交付与汇报材料入口 |
+| [WorkBuddy 协作进展](https://ian370752-ai.github.io/work-report-studio/#workbuddy) | 项目周报与待办同步 |
+| [Codex 研发交付](https://ian370752-ai.github.io/work-report-studio/#codex) | 研发交付与验收汇报 |
+| [Claude Code 工程纪要](https://ian370752-ai.github.io/work-report-studio/#claude-code) | 工程变更与验收纪要 |
+
+<details>
+<summary>展开基础样例的预览截图和源码</summary>
+
 ### 飞书感蓝青
 
 蓝青双色强调、侧栏目录和轻卡片。适合同时交代决策、流程和上线安排。
@@ -37,6 +71,7 @@
 
 [查看 HTML 源文件](examples/forest/report.html) · [下载 HTML（保存后用浏览器打开）](https://raw.githubusercontent.com/ian370752-ai/work-report-studio/main/examples/forest/report.html)
 
+</details>
 <!-- report-gallery:end -->
 
 ## 可定制风格
@@ -89,7 +124,10 @@ https://github.com/ian370752-ai/work-report-studio/tree/main/skills/work-report-
 
 ## 维护样例画廊
 
-样例用同一份虚构材料。更新 `examples/themes.json`、样式或示例数据后执行：
+样例用同一份虚构材料。添加风格后，在同一个提交里更新风格清单、示例实现和生成文件：
+
+- 基础风格登记在 `examples/themes.json`；SpaceDesign 和官网参考风格登记在 `skills/work-report-html/references/spacedesign-presets.json`，并在 `examples/spacedesign.template.html` 中提供同 ID 的样例。
+- 运行下面第一条命令，从同一份清单重新生成画廊、根 README 和样例 README。不要手改生成的风格目录。
 
 ```bash
 python scripts/build_report_examples.py
@@ -98,4 +136,4 @@ python -m playwright install chromium
 python scripts/capture_report_examples.py
 ```
 
-第一步自动生成离线 HTML、README 画廊和在线样例目录（`docs/index.html`）；最后一步在 Chromium 验收已导出的文件并生成每套三张预览图。GitHub Actions 在相关变更时自动检查并产出 HTML／截图工件，不负责发布 Pages；Pages 仅从 `main /docs` 发布虚构样例。人确认后才提交更新后的 README 图片。
+`python scripts/build_report_examples.py --check` 用于确认风格名称、数量和链接已同步；GitHub Actions 同样运行此检查，遗漏生成文件会报错。浏览器脚本用于验收样例，以及生成基础样例截图。Pages 只从 `main /docs` 发布虚构样例。
