@@ -46,10 +46,24 @@ for theme in themes:
  entries.append({**theme,'html':pages[EX/ident/'report.html']})
 if not entries or len({row['id'] for row in entries}) != len(entries):
  raise SystemExit('Sample catalog must be nonempty with distinct IDs')
+presets=json.loads((ROOT/'skills/work-report-html/references/spacedesign-presets.json').read_text())
+source=(EX/'spacedesign.template.html').read_text()
+assert source.count('<body data-fixed="">')==1
+for p in presets:
+ ident=p['id']
+ assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', ident)
+ assert f'id="{ident}"' in source
+ entries.append({**p,'mood':[p['palette']], 'keywords':[p['slug'],'SpaceDesign'], 'description':p['prompt']})
+assert len({row['id'] for row in entries}) == len(entries), 'Duplicate styles'
+for e in entries:
+ if 'prompt' not in e:
+  e['prompt']=f"制作离线中文版职场汇报，采用{e['name']}。{e['description']}先确认听众、内容改写权限和数据口径，提供代表性预览，确认后导出并验收。"
+template_payload=json.dumps(source,ensure_ascii=False).replace('<','\\u003c')
 catalog=json.dumps(entries,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 template=(EX/'gallery.template.html').read_text()
 assert template.count('__CATALOG__')==1
-pages[ROOT/'docs'/'index.html']=template.replace('__CATALOG__',catalog)
+assert template.count('__DESIGN_TEMPLATE__')==1
+pages[ROOT/'docs'/'index.html']=template.replace('__CATALOG__',catalog).replace('__DESIGN_TEMPLATE__',template_payload)
 
 readme=ROOT/'README.md'
 start='<!-- report-gallery:start -->'
