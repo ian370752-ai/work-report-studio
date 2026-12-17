@@ -39,6 +39,12 @@
 
 <!-- report-gallery:end -->
 
+## 可定制风格
+
+[打开汇报样例画廊](https://ian370752-ai.github.io/work-report-studio/)，左侧按风格、用途或颜色搜索。每套可打开「风格提示词」自行修改，也可下载当前离线 HTML 作为下一轮优化起点。新增的 SpaceDesign 改编使用同一份虚构试点材料；[查看逐套规则、配色、原型 slug 和提示词](skills/work-report-html/references/spacedesign-presets.json)。
+
+只发布公开的虚构样例，不部署用户生成的正式汇报。改编以 SpaceDesign 公开 DESIGN.md 为依据，用独立 HTML/CSS/SVG/JS 实现，未复制付费源码或品牌素材。
+
 ## 三种内容处理方式
 
 - **只改设计**：保留原文、数字和章节顺序，只改视觉。
