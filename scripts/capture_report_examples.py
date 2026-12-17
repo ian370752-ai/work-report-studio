@@ -129,5 +129,16 @@ with sync_playwright() as p:
  assert not page.locator('#sidebar').is_visible()
  expect(page.locator('h1')).to_have_text(base_names['cobalt'])
  assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
+ # Each first-level studio is a real same-site page and needs no external assets.
+ for slug,title in [('typography','字体样本馆'),('layouts','布局参考'),('colors','配色实验室'),('components','图标与组件库')]:
+  studio=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce')
+  requests=[]
+  studio.on('request',lambda request: requests.append(request.url) if request.url.startswith(('http:','https:')) else None)
+  studio.goto((root/'docs'/f'{slug}.html').as_uri())
+  assert title in studio.title(), (slug,studio.title())
+  assert studio.locator('a[href="./index.html"], a[href="index.html"]').count(), slug
+  assert studio.evaluate('document.documentElement.scrollWidth <= innerWidth'), slug
+  assert not requests,requests
+  studio.close()
  browser.close()
  print('gallery: search, empty state, desktop/mobile navigation, direct links and download passed')
