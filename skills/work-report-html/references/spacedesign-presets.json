@@ -177,5 +177,14 @@
     "fit": "研发交付与验收汇报",
     "palette": "白、石墨、少量蓝",
     "prompt": "参考 OpenAI Codex 官网以工程任务组织叙事的方式，用黑白主版与小号状态标注组织需求、实现、验收。不要把演示描绘成真实生产日志。 SpaceDesign 的此 slug 未能读取，本样例注明参考品牌公开官网。"
+  },
+  {
+    "id": "claude-code",
+    "name": "Claude Code 工程纪要",
+    "slug": "claude-code-by-anthropic-ai-",
+    "source": "https://claude.com/product/claude-code",
+    "fit": "工程变更与验收纪要",
+    "palette": "暖米白、炭棕、陶橙",
+    "prompt": "参考 Claude Code 官方公开产品页的工程叙事，以暖米白封面和深色终端式纪要并列陈述变更与验收；等宽区域仅写真实过程或明确标注的虚构示例。陶橙只点亮待关注状态，不改内容和已确认的技术指标。SpaceDesign 此 slug 未核实，按 Anthropic 官方公开页改编。"
   }
 ]
