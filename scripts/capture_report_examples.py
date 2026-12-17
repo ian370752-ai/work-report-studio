@@ -82,6 +82,9 @@ with sync_playwright() as p:
  assert page.locator('details.catalog-group[open]').count()==1
  font_entry=page.get_by_role('link',name='字体样本馆',exact=False)
  assert font_entry.get_attribute('href').endswith('/typography.html')
+ assert page.get_by_role('link',name='布局参考',exact=False).get_attribute('href').endswith('/layouts.html')
+ assert page.get_by_role('link',name='配色实验室',exact=False).get_attribute('href').endswith('/colors.html')
+ assert page.get_by_role('link',name='图标与组件库',exact=False).get_attribute('href').endswith('/components.html')
  for g in categories:
   box=page.locator('details[data-category="'+g['id']+'"]')
   assert [a.get_attribute('href')[1:] for a in box.locator('a.style').all()]==g['styles']

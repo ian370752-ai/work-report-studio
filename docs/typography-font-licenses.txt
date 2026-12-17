@@ -1,0 +1,665 @@
+Work Report Studio / Font specimen subset manifest
+30 selected typefaces; normal style; font binaries served without modification from the official Google Fonts CSS API. This page embeds only fixed example characters, not full downloadable typefaces.
+Documentation: https://developers.google.com/fonts/docs/css2
+Upstream source archive: https://github.com/google/fonts
+
+Individual copyright notices follow; identical license terms are consolidated in the annexes.
+
+======================================================================
+Noto Sans SC
+License source: https://github.com/google/fonts/blob/main/ofl/notosanssc/OFL.txt
+Font CSS family: Noto Sans SC
+Asset: https://fonts.gstatic.com/l/font?kit=k3kCo84MPvpLmixcA63oeAL7Iqp5IZJF9bmaGwHCnYlV7fXzGMjJFI_ny_JksHzLxNWyXueHMu-u6i8bvBLhPuTZZ4O3Pw6oUsdCC4cYzIqPAkfqeE0jOD2GuVn2gpZgWgfj3Z80A0jV3MFR4qdTK-y4_3HWwzgq0ogvBMxTGynvKF2ehwsVQL2v5hJw0iKgUjgf0jiFNkuuZ_KSgzn7bxTO1t0Im49D&skey=cf0bb10b5602fdc3&v=v41
+
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Noto Serif SC
+License source: https://github.com/google/fonts/blob/main/ofl/notoserifsc/OFL.txt
+Font CSS family: Noto Serif SC
+Asset: https://fonts.gstatic.com/l/font?kit=H4cyBXePl9DZ0Xe7gG9cyOj7uK2-n-D2rd4FY7RcrCWq6w_oVck7waJyC79zWwM8-VHTBbby-ouSVTqC6eT53ySvOPZBqk0bWgf5dBbHwrX0AtxUIJsRqVATzcHtsUl4XMicmbEiilrck5uKgjqUtPJx5MSEa4gbRwufUTRuX59t8gw1FRwCdhAdlNOIxKwq3Df_bUYGpR_CfgCj6Gd1bbVw7Bq6-L11lw&skey=37fe335b8fd815cc&v=v36
+
+Copyright 2012 Google Inc. All Rights Reserved.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+Terms: annex 2.
+
+======================================================================
+LXGW WenKai TC
+License source: https://github.com/google/fonts/blob/main/ofl/lxgwwenkaitc/OFL.txt
+Font CSS family: LXGW WenKai TC
+Asset: https://fonts.gstatic.com/l/font?kit=w8gDH20td8wNsI3f40DmtXZb48uPNVwoRsn4itoeq0-iU-mRwLuNPbw13wqaxIgOq7N77Brz_2NxiLXMyEUNu0-FAJWeiwMF4I5MQhtWAPNIkUD0YWBAJhuFPbEIqpCO_M1hg_bDQ2nuKFwUdfssYRaYtzaeL0Uk_-iPrsp5WFrQtSYfLIhfS-jPYaSUbaKvVIgS62iBsW0pDJ5qIA&skey=48fda7aef9028035&v=v11
+
+Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+Terms: annex 1.
+
+======================================================================
+LXGW WenKai Mono TC
+License source: https://github.com/google/fonts/blob/main/ofl/lxgwwenkaimonotc/OFL.txt
+Font CSS family: LXGW WenKai Mono TC
+Asset: https://fonts.gstatic.com/l/font?kit=pxiYyos4iPVgyWx9WtufHnsIf5nkaB0HimuaI_NvbckpJZn1NAkaZ8DoQZ6qXpxCVqmbO25Lro6C0ECe33JAd3OQQCMbRsEB9Y5w1w8u_PdyS4vFQt8IFaIe1GERa6E3saoSuuvZc5hTjxqf-Sa0889vEPB-9Vxpk8LoYBvHOPUr5QzByWzezk03MmQaTwDQOqjGy54hdbieZU4Xt9jrzMZo&skey=f709597e8e34e47c&v=v11
+
+Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+Terms: annex 1.
+
+======================================================================
+ZCOOL XiaoWei
+License source: https://github.com/google/fonts/blob/main/ofl/zcoolxiaowei/OFL.txt
+Font CSS family: ZCOOL XiaoWei
+Asset: https://fonts.gstatic.com/l/font?kit=i7dMIFFrTRywPpUVX9_RJyM1YFeIngW0i8wHh2hUSB98o6mhMxzL1Xq3g1afsUBDRFzWaWhEU52kP_r_VwtTI4P-IzuhvzOgHlGgY36-VSVHHP9NLVkFZArXVn9_L0LMAqICPXc62CVPaemcIQpMeHTYF4Vt7nQ1oMZwZMzGrFMkCYWvWJZJt3Iw9_8j3yXO6K83_O6sIXUy924V&skey=14ca153fc38e039b&v=v15
+
+Copyright 2018 The ZCOOL XiaoWei Project Authors (https://github.com/googlefonts/zcool-xiaowei/)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+ZCOOL QingKe HuangYou
+License source: https://github.com/google/fonts/blob/main/ofl/zcoolqingkehuangyou/OFL.txt
+Font CSS family: ZCOOL QingKe HuangYou
+Asset: https://fonts.gstatic.com/l/font?kit=2Eb5L_R5IXJEWhD3AOhSvFC554MOOahI4mRIjuU9euc74aCv4uophJDlC1lFXROFW-keffP-2dzkxCa5EsSaXGbPlx3y1CpZ-ymJBb-q3AOZv1AmRfX9_fcPSSBG8G-9ec_vsJuSK-8aMPvGdmbjAbQTkFtQRFcI2FbeI_TQ7dBP4am7KGLNPK9Qbw1NaXTpYrlWzxUfWz_4Ny93X2cq09IzXNI&skey=bbcabec4d8024b03&v=v16
+
+Copyright 2018 The ZCOOL QingKe HuangYou Project Authors (https://www.github.com/googlefonts/zcool-qingke-huangyou)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+ZCOOL KuaiLe
+License source: https://github.com/google/fonts/blob/main/ofl/zcoolkuaile/OFL.txt
+Font CSS family: ZCOOL KuaiLe
+Asset: https://fonts.gstatic.com/l/font?kit=tssqApdaRQokwFjFJjvM6h2Wo5RyqFm-Y1fMh5OLXJxOHMNNpoLHU5F8VChnhZH6WAwjBobIlf-VfLFHbFWd40oHtZpzSRuF3FqPJjvJ4BoLz4taHc8yZRrUd-c5xQbGnldFoKow52r7yC0jMN5lZxT5-NmVn3y4F6DWsKgRnpJEBcDAVZeGWTt2F6BnY8NvpGBvA57X_7-jjlg&skey=4a28408937fb030&v=v22
+
+Copyright 2018 The ZCOOL KuaiLe Project Authors (https://github.com/googlefonts/zcool-kuaile)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+Terms: annex 1.
+
+======================================================================
+Ma Shan Zheng
+License source: https://github.com/google/fonts/blob/main/ofl/mashanzheng/OFL.txt
+Font CSS family: Ma Shan Zheng
+Asset: https://fonts.gstatic.com/l/font?kit=NaPecZTRCLxvwo41b4gvzkXaRMH0jY1zggQZVdq1IUAAW8cEQPTYl94AwXe9UXvrMLe29QvGvLCwk4DEICV43CzKVCTMzxQBZoo1f5LSZzFLfQF0EhomkN7TI2t7KlOf4946sXl7hv1HWcYZvU21DYq00syru02nobeJui0hAeeCpgImxDcWvZbhwRpohxG63aCgDke_-0DW_Bvb&skey=13c999d73b164fc8&v=v18
+
+Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Long Cang
+License source: https://github.com/google/fonts/blob/main/ofl/longcang/OFL.txt
+Font CSS family: Long Cang
+Asset: https://fonts.gstatic.com/l/font?kit=LYjAdGP8kkgoTec8zkRgqGiqVf874BRWT71oB9Zg5zPhvAoNSyTM-Y_i5FRI9j1UYF4WJmjQ6eXVRVJFmMqttSCZcVsN5gyBEkfhq4VLkddZZMg4tPWt2G2LHvOybf1aF4XDDEfKEYOLHvfqsL7d0-VNbz1fMVikc3ZscsoT7_rudIGpyl7eg5XLKpBQGHfUu_ueURmngPk&skey=429db178d90bd0ed&v=v21
+
+Copyright 2018 The Long Cang Project Authors (https://github.com/googlefonts/longcang)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Liu Jian Mao Cao
+License source: https://github.com/google/fonts/blob/main/ofl/liujianmaocao/OFL.txt
+Font CSS family: Liu Jian Mao Cao
+Asset: https://fonts.gstatic.com/l/font?kit=845DNN84HJrccNonurqXILGpvCOofe_NqWyNrjYxUWzAWG5w7CkZCxJgXSxV4nOwrscNOe70YTT_CH8o7zcekZH2Zuqo35w7FyPDeDUVV0X-4Zcv2ly72B8RgmKB83mOcuRBQ6TWEs_hF5el-Su-56AxMUfwSV4KPGcH77E3TVkQVLaRTveKxn5Fjuu5Q3SLHMqt_laE9Um5OB9BpV5T&skey=972217a230a76fa8&v=v24
+
+Copyright 2018 The Liu Jian Mao Cao Project Authors (https://www.github.com/googlefonts/liujianmaocao)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Inter
+License source: https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt
+Font CSS family: Inter
+Asset: https://fonts.gstatic.com/l/font?kit=UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZ1zspWwqt3nTQS7Lr9zbiR89GxoP71wS2pMOaaP4Jor20R3ylGvGIBjFT3K1zjiGkCFyDAuSgXsM55VMmBe_UjVrA&skey=c491285d6722e4fa&v=v21
+
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Manrope
+License source: https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt
+Font CSS family: Manrope
+Asset: https://fonts.gstatic.com/l/font?kit=xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk4jE-_A64PZSffyOYOE9z-tnjUmqk9fvcDrJBo5LPtF3lLKvwSKuWcUDc0QPBxqyaqLJ3sBuHlumS9OglpS9EG2kayV2xc&skey=c397ded15edc0853&v=v23
+
+Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+DM Sans
+License source: https://github.com/google/fonts/blob/main/ofl/dmsans/OFL.txt
+Font CSS family: DM Sans
+Asset: https://fonts.gstatic.com/l/font?kit=rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwAfJthS3_MTFIwleEMwgueV36uTVjre2wh9WYX85-ZefhFvLs82I8Bd_13rlUcF61gaH5pALy2EbRnewDJxIth7SwnMleI&skey=cd068b3e1b767e51&v=v17
+
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+IBM Plex Sans
+License source: https://github.com/google/fonts/blob/main/ofl/ibmplexsans/OFL.txt
+Font CSS family: IBM Plex Sans
+Asset: https://fonts.gstatic.com/l/font?kit=zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSDNF5zBboCvref2dPrIGOq1pdP-ii9vz-rs8a8WgBa-oIplZx5FwfJ5DarXD1Gr5DT6AKrHcfkoixyEu-ff2lQRS4jXmy3&skey=db4d85f0f9937532&v=v23
+
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Plus Jakarta Sans
+License source: https://github.com/google/fonts/blob/main/ofl/plusjakartasans/OFL.txt
+Font CSS family: Plus Jakarta Sans
+Asset: https://fonts.gstatic.com/l/font?kit=LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_d0nNTw3vOJmRdOaR3Wx0l1-wcZeStd-yE80ucipX2AMoV0ng4IlacKh0FI5CUjyguF78Z1mun00dC7vsa3yD8tgu2hqZ&skey=ca4b9e62a7d41df5&v=v12
+
+Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Outfit
+License source: https://github.com/google/fonts/blob/main/ofl/outfit/OFL.txt
+Font CSS family: Outfit
+Asset: https://fonts.gstatic.com/l/font?kit=QGYyz_MVcBeNP4NjuGObqx1XmO1I4e6yC4SmKQgZkpXuFxT8d_hnZROFrRbHb418L30n8IV8AKj3nZZpN981Npm1lJpOgOY-QzP2BolU07cbt1KaDl1DPuhohw&skey=bafc0b239d492b2c&v=v15
+
+Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Montserrat
+License source: https://github.com/google/fonts/blob/main/ofl/montserrat/OFL.txt
+Font CSS family: Montserrat
+Asset: https://fonts.gstatic.com/l/font?kit=JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCu170w7e0B0k4uKC43-gbpzTlD1l_fHd45gtZKwVCB6qAPftKL1eQFAvdD4dOCXvYtrZDfRkRif7ebGgrQ3cRK9ZeAa9KE&skey=7bc19f711c0de8f&v=v31
+
+Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+Terms: annex 1.
+
+======================================================================
+Lora
+License source: https://github.com/google/fonts/blob/main/ofl/lora/OFL.txt
+Font CSS family: Lora
+Asset: https://fonts.gstatic.com/l/font?kit=0QI6MX1D_JOuGQbT0gvTJPa787zAvCJDgJd2qe6q5qiEeTgslTQWPv1e-Z8BFc56W-y1InG2Wyb8mi3tJsCkqVbzurJcSygB4szhif5sBpPr7TK_inYyDFI&skey=1d294b6d956fb8e&v=v37
+
+Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Playfair Display
+License source: https://github.com/google/fonts/blob/main/ofl/playfairdisplay/OFL.txt
+Font CSS family: Playfair Display
+Asset: https://fonts.gstatic.com/l/font?kit=nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebukDVfOnAzGSYKH6hJJ_RTtqmJAld7fvud_0uX1TW9w7xZTYs3EQvp6wtfjWGGGZWprHHNWXGLVmgPeX9cWAytphg-bE&skey=f3b68f0152604ed9&v=v40
+
+Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+DM Serif Display
+License source: https://github.com/google/fonts/blob/main/ofl/dmserifdisplay/OFL.txt
+Font CSS family: DM Serif Display
+Asset: https://fonts.gstatic.com/l/font?kit=-nFnOHM81r4j6k0gjAW3mujVU2B2K_Jj6PDD3lrC6B9ShVaP4ZeI7HlapRaZAvLA5D3shle-xk4tnZzhBqjytXoEMANwnkrU0iLm8A-HZqAHhgs0YNkmHg&skey=b35e2c4c711f6b3&v=v17
+
+Copyright 2014-2018 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries. Copyright 2019 Google LLC.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+Terms: annex 3.
+
+======================================================================
+JetBrains Mono
+License source: https://github.com/google/fonts/blob/main/ofl/jetbrainsmono/OFL.txt
+Font CSS family: JetBrains Mono
+Asset: https://fonts.gstatic.com/l/font?kit=tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8FqtjOEGImYO-rSfsT3G-HiXP8xYTrNamLQsBj-dz&skey=48ad01c60053c2ae&v=v24
+
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: https://scripts.sil.org/OFL
+Terms: annex 3.
+
+======================================================================
+IBM Plex Mono
+License source: https://github.com/google/fonts/blob/main/ofl/ibmplexmono/OFL.txt
+Font CSS family: IBM Plex Mono
+Asset: https://fonts.gstatic.com/l/font?kit=-F6qfjptAgt5VM-kVkqdyU8n3vAO8lJXn8oxMfJM4rXd5oUNi_SiV4lefJ2Phb6S8A&skey=1e39eeb85b51796&v=v23
+
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Space Mono
+License source: https://github.com/google/fonts/blob/main/ofl/spacemono/OFL.txt
+Font CSS family: Space Mono
+Asset: https://fonts.gstatic.com/l/font?kit=i7dMIFZifjKcF5UAWdDRaPpZYFeIAySwSl-rTv7wnJbAdCUO4ZFUCPvCwzSh-A&skey=a27e16c9683017d3&v=v17
+
+Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Inconsolata
+License source: https://github.com/google/fonts/blob/main/ofl/inconsolata/OFL.txt
+Font CSS family: Inconsolata
+Asset: https://fonts.gstatic.com/l/font?kit=QldgNThLqRwH-OJ1UHjlKENVzkWGVkL3GZQmAwLYxYWI2qfdm7Lpp1s7aR_kin-95OC1IFLx1dSqlHQn5Kc2GBEbIVA8jw&skey=20fa6569a31c71ee&v=v37
+
+Copyright 2006 The Inconsolata Project Authors
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Fira Mono
+License source: https://github.com/google/fonts/blob/main/ofl/firamono/OFL.txt
+Font CSS family: Fira Mono
+Asset: https://fonts.gstatic.com/l/font?kit=N0bS2SlFPv1weGeLZDto1d33nOXJQbVsLxCpaaEbVMJzGZRD_Iopv5BXHId7&skey=9ab5808f9463dfb5&v=v16
+
+Copyright (c) 2012-2013, The Mozilla Corporation and Telefonica S.A.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+Terms: annex 3.
+
+======================================================================
+Source Code Pro
+License source: https://github.com/google/fonts/blob/main/ofl/sourcecodepro/OFL.txt
+Font CSS family: Source Code Pro
+Asset: https://fonts.gstatic.com/l/font?kit=HI_diYsKILxRpg3hIP6sJ7fM7PqPMcMnZFqUwX28DBKXhMt5UV05SbKyixN88Cnmr4IX4vGPma0-inr8sw&skey=d94d317bc78fd84e&v=v32
+
+Copyright 2010, 2012 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe Systems Incorporated in the United States and/or other countries.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Sora
+License source: https://github.com/google/fonts/blob/main/ofl/sora/OFL.txt
+Font CSS family: Sora
+Asset: https://fonts.gstatic.com/l/font?kit=xMQOuFFYT72X5wkB_18qmnndmSeMmX-POx9JI-WeA6BLGVARYryAvJOhG7b3TPu6npU&skey=f471733f169f3f71&v=v17
+
+Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: https://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Barlow Condensed
+License source: https://github.com/google/fonts/blob/main/ofl/barlowcondensed/OFL.txt
+Font CSS family: Barlow Condensed
+Asset: https://fonts.gstatic.com/l/font?kit=HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2_3TEpIknT5Fg6rYXz2UzjuDj-MsuLaeZCC9Q7A&skey=f7328bd78d9d4b7c&v=v13
+
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Michroma
+License source: https://github.com/google/fonts/blob/main/ofl/michroma/OFL.txt
+Font CSS family: Michroma
+Asset: https://fonts.gstatic.com/l/font?kit=PN_zRfy9qWD8fEagAMg_tyTz2t3w4lYN8LctYu4li-Ynp7rogEtLdyA&skey=967406fa199edd66&v=v21
+
+Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+Fraunces
+License source: https://github.com/google/fonts/blob/main/ofl/fraunces/OFL.txt
+Font CSS family: Fraunces
+Asset: https://fonts.gstatic.com/l/font?kit=6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7hzFUPJH58nib1603gg7S2nfgRYIcaRyjC-zOrW5rHBnIeUDoZKDz7ZFhL7qKxDx4N2SE&skey=2eca4ab215eafb9c&v=v40
+
+Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+Terms: annex 1.
+
+======================================================================
+License annex 1
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+======================================================================
+License annex 2
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+======================================================================
+License annex 3
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

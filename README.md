@@ -9,6 +9,9 @@
 
 **6 大类、29 套风格。** 在线预览可跨类搜索、修改风格提示词并下载当前 HTML。
 [字体样本馆](https://ian370752-ai.github.io/work-report-studio/typography.html)：对照中文、英文与数字样本，并预览搭配。
+[布局参考](https://ian370752-ai.github.io/work-report-studio/layouts.html)：查看不同页面结构、适用场景和不建议使用的情况。
+[配色实验室](https://ian370752-ai.github.io/work-report-studio/colors.html)：试配、自定义颜色并检查文字对比度。
+[图标与组件库](https://ian370752-ai.github.io/work-report-studio/components.html)：浏览、预览并复制常用汇报图标、组件和图表。
 
 | 一级分类 | 样例 | 适用场景 | 设计特点 |
 |:--|:--|:--|:--|
