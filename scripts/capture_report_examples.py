@@ -74,14 +74,15 @@ with sync_playwright() as p:
  page.on('pageerror',lambda e:errors.append(str(e)))
  page.route('http**/*',lambda r:r.abort())
  page.goto(url)
- total=3+len(json.loads((root/'skills/work-report-html/references/spacedesign-presets.json').read_text()))
+ base_names={x['id']:x['name'] for x in json.loads((root/'examples/themes.json').read_text())}
+ total=len(base_names)+len(json.loads((root/'skills/work-report-html/references/spacedesign-presets.json').read_text()))
  assert page.locator('a.style').count()==total
  q=page.get_by_role('searchbox')
- q.fill('森林')
+ q.fill(base_names['forest'])
  assert page.locator('a.style:visible').count()==1
  q.press('Enter')
  page.wait_for_url('**/*#forest')
- expect(page.locator('h1')).to_have_text('森林绿研究简报')
+ expect(page.locator('h1')).to_have_text(base_names['forest'])
  report=page.frame_locator('#report')
  report.locator('body.forest h1').wait_for()
  report.get_by_role('link',name='03 执行流程').click()
@@ -89,14 +90,14 @@ with sync_playwright() as p:
  assert report.locator('#zoom-value').inner_text()=='125%'
  with page.expect_download() as result:
   page.get_by_role('link',name='下载 HTML').click()
- assert result.value.suggested_filename=='森林绿研究简报.html'
+ assert result.value.suggested_filename==(base_names['forest']+'.html')
  assert result.value.path().read_bytes()==(root/'examples/forest/report.html').read_bytes()
  q.fill('零匹配样例')
  assert page.locator('#empty').is_visible()
  page.get_by_role('button',name='清除搜索').click()
  assert page.locator('a.style:visible').count()==total
  page.reload()
- expect(page.locator('h1')).to_have_text('森林绿研究简报')
+ expect(page.locator('h1')).to_have_text(base_names['forest'])
  assert not errors,errors
  if not args.check_only and os.environ.get('GALLERY_QA_SCREENSHOT'):
   page.screenshot(path=os.environ['GALLERY_QA_SCREENSHOT'])
@@ -107,9 +108,9 @@ with sync_playwright() as p:
  page.get_by_role('button',name='☰ 目录').click()
  assert page.locator('#sidebar').is_visible()
  page.get_by_role('searchbox').fill('经营')
- page.get_by_role('link',name='钴蓝数据复盘',exact=False).click()
+ page.get_by_role('link',name=base_names['cobalt'],exact=False).click()
  assert not page.locator('#sidebar').is_visible()
- expect(page.locator('h1')).to_have_text('钴蓝数据复盘')
+ expect(page.locator('h1')).to_have_text(base_names['cobalt'])
  assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
  browser.close()
  print('gallery: search, empty state, desktop/mobile navigation, direct links and download passed')

@@ -52,7 +52,7 @@ for p in presets:
  ident=p['id']
  assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', ident)
  assert f'id="{ident}"' in source
- entries.append({**p,'mood':[p['palette']], 'keywords':[p['slug'],'SpaceDesign'], 'description':p['prompt']})
+ entries.append({**p, 'mood':[p['palette']], 'keywords':p.get('keywords',[])})
 assert len({row['id'] for row in entries}) == len(entries), 'Duplicate styles'
 for e in entries:
  if 'prompt' not in e:
@@ -72,11 +72,11 @@ def cell(value):
 index = [
  f'**共 {len(entries)} 套风格。** 在线预览可搜索、修改风格提示词并下载当前 HTML。',
  '',
- '| 样例 | 适用场景 |',
- '|:--|:--|',
+ '| 风格 | 适用场景 | 设计特点 |',
+ '|:--|:--|:--|',
 ]
 for row in entries:
- index.append(f'| [{cell(row["name"])}]({gallery_url}#{row["id"]}) | {cell(row["fit"])} |')
+ index.append(f'| [{cell(row["name"])}]({gallery_url}#{row["id"]}) | {cell(row["fit"])} | {cell(row["description"])} |')
 index += ['', '<details>', '<summary>展开基础样例的预览截图和源码</summary>', '']
 suffix = ['</details>', '']
 pages[EX/'README.md']='\n'.join(gallery[:4] + index + gallery[4:] + suffix)
