@@ -27,12 +27,14 @@ with sync_playwright() as p:
                 expect(page.locator('#referenceArt')).to_be_visible()
                 expect(page.locator('#referenceName')).to_have_text(ref['name'])
                 assert page.locator('#referenceDiagram rect').count() > 1
-                page.locator('#referenceArt button').click()
+                page.keyboard.press('Escape')
+                expect(page.locator('#referenceArt')).not_to_be_visible()
             page.locator('#guideBtn').click()
             expect(page.locator('#guideReferenceNotes dt')).to_have_count(5)
             expect(page.locator('#guideReferenceNotes')).to_contain_text('字体字号')
             expect(page.locator('#guideReferenceNotes')).to_contain_text(ref['name'])
-            page.locator('#guide form button').click()
+            page.keyboard.press('Escape')
+            expect(page.locator('#guide')).not_to_be_visible()
             preview = page.frame_locator('#report')
             marker = preview.locator('.hero' if ident in ('blue-teal', 'cobalt', 'forest') else '#' + ident)
             expect(marker).to_be_visible()
@@ -44,6 +46,12 @@ with sync_playwright() as p:
                     expect(preview.locator(f'[data-wb-sheet="{key}"] h2')).to_have_text(heading)
                     expect(preview.locator('[data-wb-sheet]:visible')).to_have_count(1)
                 expect(preview.locator('.wb-sheet')).to_have_css('animation-name', 'none')
+                expect(preview.locator('#workbuddy .wb-kpi-strip .stat')).to_have_count(3)
+                expect(preview.locator('#workbuddy .wb-guard-grid .wb-guard')).to_have_count(2)
+                expect(preview.locator('#workbuddy .wb-next-links a')).to_have_count(3)
+                for selector in ('#wb-title', '#wb-data-title', '#workbuddy .wb-board .flow text'):
+                    assert 'PingFang SC' in preview.locator(selector).first.evaluate("(e)=>getComputedStyle(e).fontFamily")
+                expect(preview.locator('#wb-flow-title')).to_have_css('font-weight', '400')
             actual = marker.evaluate("""e=>({document:document.documentElement.scrollWidth, viewport:innerWidth,
                                            body:document.body.scrollWidth})""")
             if actual['document'] > actual['viewport'] + 1:

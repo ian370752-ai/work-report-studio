@@ -13,7 +13,7 @@
 | 轻盈产品 | [澄蓝协作](https://ian370752-ai.github.io/work-report-studio/#blue-teal) | 产品方案、跨团队项目进展 | 左侧协作导览，右侧用两层任务面板把进展和待拍板事项分开。 |
 | 轻盈产品 | [天蓝交付](https://ian370752-ai.github.io/work-report-studio/#feishu-download) | 项目收尾、材料总览、文档入口 | 胶囊导航、居中结论、一排五张大图标入口卡。 |
 | 轻盈产品 | [暖白拼页](https://ian370752-ai.github.io/work-report-studio/#notion) | 团队周报、协作进展、行动同步 | 文档与任务分成两种可切视图，正文像工作页而非宣传页。 |
-| 轻盈产品 | [青蓝任务笺](https://ian370752-ai.github.io/work-report-studio/#workbuddy) | 周报、协作进展、下一步行动 | 左侧留白叙事，右侧工作台叠放前景文稿；切换稿件标签时文稿轻抬换页。 |
+| 轻盈产品 | [青蓝任务笺](https://ian370752-ai.github.io/work-report-studio/#workbuddy) | 周报、协作进展、下一步行动 | 从三七分栏的叠层工作台，延伸到居中指标展示带、浅青网格双卡和行动入口；标题与流程图使用同一字体栈。 |
 | 轻盈产品 | [晴空分色](https://ian370752-ai.github.io/work-report-studio/#rain) | 章节多的技术方案、长文档汇报 | 彩色章节索引与阅读进度条，把正文组织成一页文档导航。 |
 | 数据决策 | [钴蓝刻度](https://ian370752-ai.github.io/work-report-studio/#cobalt) | 经营复盘、增长实验、指标对照 | 把大尺寸核心数字提到封面左侧，再用高对比的六周趋势展开。 |
 | 数据决策 | [暖纸旁证](https://ian370752-ai.github.io/work-report-studio/#flint) | 管理层决策、结论需要追溯的报告 | 左侧是论点，右侧是可点的证据，引证像页边批注。 |
