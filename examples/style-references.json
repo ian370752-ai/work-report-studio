@@ -22,7 +22,7 @@
   "aesop": {"name":"Aesop 伊索","url":"https://www.aesop.com/","mark":"说明文字与研究图版并排，细边框和亚麻留白拉开层次。"},
   "kinetic": {"name":"SpaceDesign · 动态大字品牌代理官网","mark":"大字不是卡片里的标题，而是首屏的主构图；其余表现退居旁白。","diagram":"1,1,11,1;1,3,11,2;1,6,9,2;1,9,3,1"},
   "feishu-download": {"name":"飞书下载页","url":"https://www.feishu.cn/download","mark":"胶囊导航、居中结论、一排五张大图标入口卡。"},
-  "workbuddy": {"name":"WorkBuddy","url":"https://www.workbuddy.cn/","mark":"把目标、观察和待决策排成行动收件箱，状态对应下一个动作。"},
+  "workbuddy": {"name":"WorkBuddy","url":"https://www.workbuddy.cn/","mark":"左侧留白叙事，右侧工作台叠放前景文稿；切换稿件标签时文稿轻抬换页。"},
   "codex": {"name":"OpenAI Codex","url":"https://openai.com/zh-Hans-CN/codex/","mark":"工程工作区的文件树、代码式验收条目和交付阶段。"},
   "claude-code": {"name":"Claude Code","url":"https://claude.com/product/claude-code","mark":"暖砂纸面套深色终端，变更、确认和验收按记录呈现。"},
   "quiet-blue": {"name":"DeepSeek 深度求索","url":"https://www.deepseek.com/","mark":"居中段落与问答式求证栏，先说明判断，再打开证据。"},

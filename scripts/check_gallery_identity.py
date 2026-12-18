@@ -31,6 +31,14 @@ with sync_playwright() as p:
             preview = page.frame_locator('#report')
             marker = preview.locator('.hero' if ident in ('blue-teal', 'cobalt', 'forest') else '#' + ident)
             expect(marker).to_be_visible()
+            if ident == 'workbuddy':
+                for key, heading in [('evidence', '时效改善，效果仍需验证'), ('workflow', '规则分流，人工兜底'), ('summary', '采购异常处理试点复盘')]:
+                    tab = preview.locator(f'[data-wb="{key}"]')
+                    tab.click() if width == 1440 else tab.press('Enter')
+                    expect(tab).to_have_attribute('aria-pressed', 'true')
+                    expect(preview.locator(f'[data-wb-sheet="{key}"] h2')).to_have_text(heading)
+                    expect(preview.locator('[data-wb-sheet]:visible')).to_have_count(1)
+                expect(preview.locator('.wb-sheet')).to_have_css('animation-name', 'none')
             actual = marker.evaluate("""e=>({document:document.documentElement.scrollWidth, viewport:innerWidth,
                                            body:document.body.scrollWidth})""")
             if actual['document'] > actual['viewport'] + 1:
