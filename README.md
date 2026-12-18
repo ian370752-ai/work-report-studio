@@ -51,7 +51,7 @@ https://github.com/ian370752-ai/work-report-studio/tree/main/skills/work-report-
 | 一级分类 | 样例 | 适用场景 | 设计特点 |
 |:--|:--|:--|:--|
 | 轻盈产品 | [澄蓝协作](https://ian370752-ai.github.io/work-report-studio/#blue-teal) | 产品方案、跨团队项目进展 | 天蓝与青绿分工，左侧目录配轻卡片。 |
-| 轻盈产品 | [天蓝交付](https://ian370752-ai.github.io/work-report-studio/#feishu-download) | 项目收尾、材料总览、文档入口 | 居中标题下铺三张入口卡，分别直达决策、数据和流程。 |
+| 轻盈产品 | [天蓝交付](https://ian370752-ai.github.io/work-report-studio/#feishu-download) | 项目收尾、材料总览、文档入口 | 居中结论、胶囊导航和五张大图标入口卡，按决策、证据和交付分区。 |
 | 轻盈产品 | [暖白拼页](https://ian370752-ai.github.io/work-report-studio/#notion) | 团队周报、协作进展、行动同步 | 暖灰底和模块白卡，摘要和任务可切换。 |
 | 轻盈产品 | [青蓝任务笺](https://ian370752-ai.github.io/work-report-studio/#workbuddy) | 周报、协作进展、下一步行动 | 淡青蓝底，按目标、观察、待决策组织任务。 |
 | 轻盈产品 | [晴空分色](https://ian370752-ai.github.io/work-report-studio/#rain) | 章节多的技术方案、长文档汇报 | 冷白底，彩色标签区分章节，可拖动周次查看走势。 |
