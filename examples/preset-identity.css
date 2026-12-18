@@ -161,3 +161,5 @@
 .wb-revealed{animation:wb-section-in .45s cubic-bezier(.22,.61,.36,1) both}@keyframes wb-section-in{from{opacity:.2;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(max-width:690px){.wb-section-head{grid-template-columns:1fr;gap:0}.wb-guard-grid{gap:8px}.wb-guard svg{width:24px;height:24px}#workbuddy .wb-guard h3{font-size:16px}.wb-board{overflow:hidden}#workbuddy .wb-board .flow{overflow-x:auto}#workbuddy .wb-board .flow svg{min-width:510px;max-width:none}.wb-next-links{gap:6px}.wb-next-links a{padding:10px 6px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.wb-revealed{animation:none}}
+
+#workbuddy .wb-section-head h2{font-size:clamp(28px,4.55vw,55px);text-wrap:balance}
