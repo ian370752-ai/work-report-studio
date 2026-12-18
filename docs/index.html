@@ -28,7 +28,7 @@
   <div class="entryCount" id="count"></div><nav class="detailList" id="detailNav" aria-label="当前栏目的细项"></nav><p class="empty" id="empty" hidden>未找到匹配样例。</p>
 </aside>
 <div class="railHandle" id="resizeSecondary" role="separator" tabindex="0" aria-label="调整二级导航宽度" aria-orientation="vertical" aria-controls="detailNav" title="拖动调整二级导航宽度，双击恢复"></div>
-<main class="stage" aria-label="当前预览"><header class="top"><div class="heading"><h1 id="title">职场汇报样例</h1><p id="fit"></p></div><div class="actions" id="actions"><a class="pill" id="referenceLink" target="_blank" rel="noopener noreferrer" hidden>参考网站 ↗</a><button type="button" class="pill" id="referenceArtBtn" aria-haspopup="dialog" hidden>参考网站</button><button class="pill copy-link" type="button" id="copy">复制样例链接</button><button class="pill" type="button" id="guideBtn">风格提示词</button><a class="pill main" id="download">下载 HTML</a></div></header>
+<main class="stage" aria-label="当前预览"><header class="top"><div class="heading"><h1 id="title">职场汇报样例</h1><p id="fit"></p></div><div class="actions" id="actions"><a class="pill" id="referenceLink" target="_blank" rel="noopener noreferrer" hidden>参考网站 ↗</a><button type="button" class="pill" id="referenceArtBtn" aria-haspopup="dialog" hidden>原创风格</button><button class="pill copy-link" type="button" id="copy">复制样例链接</button><button class="pill" type="button" id="guideBtn">风格提示词</button><a class="pill main" id="download">下载 HTML</a></div></header>
 <div class="screen"><iframe id="report" title="职场汇报样例" sandbox="allow-scripts"></iframe><div class="toolFrames" id="toolFrames" hidden></div></div></main></div>
 <div id="announce" class="announce" role="status" aria-live="polite"></div>
 <dialog id="referenceArt" class="guide" aria-labelledby="referenceTitle"><form method="dialog"><button class="pill" type="submit" style="float:right">关闭</button></form><h2 id="referenceTitle">参考网站</h2><p id="referenceName"></p><p id="referenceTrait"></p><figure style="margin:0"><svg id="referenceDiagram" viewBox="0 0 130 103" role="img" aria-label="设计参考布局结构图"></svg><figcaption id="referenceCaption"></figcaption></figure></dialog>
@@ -68,7 +68,7 @@ function routeTool(p){current={tool:p.id,section:p.section};const t=tools[p.id];
 function post(frame,id,section){try{frame.contentWindow.postMessage({type:'studio:section',studio:id,section},'*')}catch{}}
 function showReference(ref){
  const link=$('referenceLink'),art=$('referenceArtBtn');link.hidden=!ref.url;art.hidden=!!ref.url;
- if(ref.url){link.href=ref.url;link.title='参考网站：'+ref.name+'（新标签页）';link.setAttribute('aria-label',link.title)} else{link.removeAttribute('href');art.title=ref.name;art.setAttribute('aria-label','参考网站：查看'+ref.name+'的结构图')}
+ if(ref.url){link.href=ref.url;link.title='参考网站：'+ref.name+'（新标签页）';link.setAttribute('aria-label',link.title)} else{link.removeAttribute('href');art.title=ref.name;art.setAttribute('aria-label','原创风格：查看'+ref.name+'的结构图')}
 }
 $('referenceArtBtn').onclick=()=>{
  const ref=current.reference;if(!ref?.diagram)return;

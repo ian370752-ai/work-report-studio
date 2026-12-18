@@ -17,6 +17,7 @@ with sync_playwright() as p:
             page.goto(url + '#' + ident)
             button = page.locator('#referenceLink' if 'url' in ref else '#referenceArtBtn')
             expect(button).to_be_visible()
+            expect(button).to_have_text('参考网站 ↗' if 'url' in ref else '原创风格')
             first = page.locator('#actions :is(button,a):visible').first
             expect(first).to_have_attribute('id', 'referenceLink' if 'url' in ref else 'referenceArtBtn')
             if 'url' in ref:
