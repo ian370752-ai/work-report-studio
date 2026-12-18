@@ -9,11 +9,17 @@ args=parser.parse_args()
 themes=json.loads((EX/'themes.json').read_text())
 polish=json.loads((EX/'report-polish.json').read_text())
 polish_css=(EX/'full-report-polish.css').read_text()
+orig=json.loads((EX/'original-typography.json').read_text())
+orig_styles=orig['styles']
+original_css=(EX/'original-refinement.css').read_text()
 polish_js=(EX/'full-report-polish.js').read_text()
 def polish_script(ids):
- assert polish_js.count('__REPORT_PROFILES__')==1
- return polish_js.replace('__REPORT_PROFILES__',json.dumps({i:polish[i] for i in ids},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))
-css=(EX/'report.css').read_text()+'\n'+polish_css
+ assert polish_js.count('__REPORT_PROFILES__')==1 and polish_js.count('__ORIGINAL_TYPE__')==1
+ cfg = {i:{**orig_styles[i], **{r:orig['families'][orig_styles[i][r]]['stack'] for r in ('title','body','detail','accent') if r in orig_styles[i]}} for i in ids if i in orig_styles}
+ def encoded(payload):
+  return json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('<',chr(92)+'u003c')
+ return polish_js.replace('__REPORT_PROFILES__',encoded({i:polish[i] for i in ids})).replace('__ORIGINAL_TYPE__',encoded(cfg))
+css=(EX/'report.css').read_text()+'\n'+polish_css+'\n'+original_css
 js=(EX/'report.js').read_text()
 rows=[('处理时长中位数','48 小时','29 小时','−19 小时'),('24 小时内分派率','82%','94%','+12 个百分点'),('7 天结案率','71%','85%','+14 个百分点')]
 metrics=''.join(f'<article class="metric"><span class="idx">0{i+1} / METRIC</span><h3>{a}</h3><strong>{new}</strong><span>基线 {old} <b>{d}</b></span></article>' for i,(a,old,new,d) in enumerate(rows))
@@ -60,7 +66,7 @@ if not entries or len({row['id'] for row in entries}) != len(entries):
  raise SystemExit('Sample catalog must be nonempty with distinct IDs')
 presets=json.loads((ROOT/'skills/work-report-html/references/spacedesign-presets.json').read_text())
 source=(EX/'spacedesign.template.html').read_text()
-source=source.replace('</style>', (EX/'preset-identity.css').read_text()+'\n'+polish_css+'\n</style>',1)
+source=source.replace('</style>', (EX/'preset-identity.css').read_text()+'\n'+polish_css+'\n'+original_css+'\n</style>',1)
 assert source.count('<body data-fixed="">')==1
 assert source.count('</script>')==1
 source=source.replace('</script>','\n'+polish_script([x['id'] for x in presets])+'\n</script>')
@@ -72,6 +78,8 @@ for p in presets:
 assert len({row['id'] for row in entries}) == len(entries), 'Duplicate styles'
 refs=json.loads((EX/'style-references.json').read_text())
 assert set(polish)==set(refs) and all(len(p)==12 for p in polish.values())
+assert set(orig_styles)=={i for i,ref in refs.items() if not ref.get('url')}
+assert all(1<=len({x[r] for r in ('title','body','detail','accent') if r in x})<=4 for x in orig_styles.values())
 notes=json.loads((EX/'reference-notes.json').read_text())
 assert set(notes)==set(refs) and all(len(n)==4 and all(n) for n in notes.values())
 assert set(refs)=={e['id'] for e in entries},'Each preset needs exactly one reference entry'
@@ -81,6 +89,10 @@ for e in entries:
  assert bool(ref.get('url')) != bool(ref.get('diagram'))
  assert not ref.get('url') or ref['url'].startswith('https://')
  e['reference']=dict(ref,notes=notes[e['id']],sections=polish[e['id']][9:11])
+ if e['id'] in orig_styles:
+  selected=orig_styles[e['id']]
+  e['reference']['originalType']=[orig['families'][selected[r]]['name'] for r in ('title','body','detail','accent') if r in selected]
+  e['reference']['originalTuning']=selected['tuning']
  if 'prompt' not in e:
   e['prompt']=f"制作离线中文版职场汇报，采用{e['name']}。{e['description']}先确认听众、内容改写权限和数据口径，提供代表性预览，确认后导出并验收。"
  e['prompt']+=' 辨识点：'+ref['mark']
@@ -105,7 +117,7 @@ def cell(value):
  return str(value).replace('\\','\\\\').replace('|','\\|').replace('\n',' ').strip()
 
 index = [
- f'**{len(groups)} 大类、{len(entries)} 套风格。** 在线预览可跨类搜索、修改风格提示词并下载当前 HTML。每套样例的证据展示、流程图与中文/数字排版均按该风格处理。工具栏首位的「参考网站」可打开参考页；没有明确公开链接的样例，按钮显示「原创风格」，可查看版式示意图。每套的风格提示词旁列出布局、排版、标志元素和交互四项参考。',
+ f'**{len(groups)} 大类、{len(entries)} 套风格。** 在线预览可跨类搜索、修改风格提示词并下载当前 HTML。每套样例的证据展示、流程图与中文/数字排版均按该风格处理。工具栏首位的「参考网站」可打开参考页；没有明确公开链接的样例，按钮显示「原创风格」，可查看版式示意图；这些样例默认按标题、正文和数字或标注收敛字体，必要时用第四类作少量强调；同一字体的字重与颜色变化、图标不计。每套的风格提示词旁列出布局、排版、标志元素和交互四项参考。',
  f'[字体样本馆]({gallery_url}#typography/zh)：中文标题和正文独立选字，支持按简称、字名和场景搜索；搭配英文和数字后可复制 CSS。',
  f'[布局参考]({gallery_url}#layouts/all)：查看不同页面结构、适用场景和不建议使用的情况。',
  f'[配色实验室]({gallery_url}#colors/all)：试配、自定义颜色并检查文字对比度。',

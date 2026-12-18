@@ -1,6 +1,7 @@
 (function(){
 "use strict";
 const spec=__REPORT_PROFILES__;
+const originalType=__ORIGINAL_TYPE__;
 const weeks=[48,43,40,36,32,29];
 const phases=[
  ["收件","收到异常后自动建单，进入资料校验。"],
@@ -119,6 +120,12 @@ for(const [id,[chartStyle,flowStyle,head,body,num,weight,titleSize,sectionSize,b
  const base=document.body.classList.contains(id)&&document.querySelector('[data-shot="evidence"]');
  const root=base?document.body:document.getElementById(id);if(!root)continue;
  root.classList.add('full-refined');root.dataset.deepMotion=motion;
+ const profile=originalType[id];
+ if(profile){
+  root.classList.add('orig-fonts');
+  const tokens={ot:profile.title,ob:profile.body,od:profile.detail,oa:profile.accent||profile.title,ow:profile.heading,oh1:profile.h1+'px',oh2:profile.h2+'px',op:profile.bodyPx+'px',ol:profile.leading};
+  for(const [key,value] of Object.entries(tokens))root.style.setProperty('--'+key,value);
+ }
  set(root,'title-font',fonts[head]);set(root,'text-font',fonts[body]);set(root,'num-font',fonts[num]);set(root,'weight',weight);
  for(const [key,v] of [['title-size',titleSize],['section-size',sectionSize],['body-size',bodySize]])set(root,key,v+'px');
  let data,flow;
@@ -129,6 +136,16 @@ for(const [id,[chartStyle,flowStyle,head,body,num,weight,titleSize,sectionSize,b
  }else if(id==='flint'){data=root.querySelector('section:has([data-block="bars"])');flow=root.querySelector('section:has([data-block="flow"])');}else if(id==='catalog'){data=document.getElementById('card-metrics');flow=document.getElementById('card-flow');}else{data=document.getElementById(id+'-data');flow=document.getElementById(id+'-flow');}
  const parent=data?.parentElement;if(parent&&flow?.parentElement===parent&&parent.matches('.dash,.paperGrid,.sky-evidence'))parent.classList.add('deep-content');
  evidence(data,chartStyle,dataTitle,id);process(flow,flowStyle,flowTitle);
+}
+const chrome=document.getElementById('work');
+if(chrome){
+ const syncChrome=()=>{
+  const orig=Object.keys(originalType).find(id=>chrome.classList.contains(id));
+  chrome.toggleAttribute('data-original-chrome',Boolean(orig));
+  if(orig)chrome.style.setProperty('--oc',originalType[orig].body);else chrome.style.removeProperty('--oc');
+ };
+ syncChrome();
+ new MutationObserver(syncChrome).observe(chrome,{attributes:true,attributeFilter:['class']});
 }
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add('deep-enter');observer.unobserve(e.target)}}},{threshold:.12});

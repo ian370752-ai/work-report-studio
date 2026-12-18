@@ -31,7 +31,7 @@ with sync_playwright() as p:
                 page.keyboard.press('Escape')
                 expect(page.locator('#referenceArt')).not_to_be_visible()
             page.locator('#guideBtn').click()
-            expect(page.locator('#guideReferenceNotes dt')).to_have_count(6)
+            expect(page.locator('#guideReferenceNotes dt')).to_have_count(6 if 'url' in ref else 7)
             expect(page.locator('#guideReferenceNotes')).to_contain_text('字体字号')
             expect(page.locator('#guideReferenceNotes')).to_contain_text(ref['name'])
             page.keyboard.press('Escape')

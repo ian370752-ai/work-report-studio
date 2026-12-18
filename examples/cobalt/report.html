@@ -194,11 +194,51 @@
 #monocle .deep-data-layout[data-data-layout="paper"]>.deep-evidence-panel{grid-area:1/1}
 #feishu-download .deep-data-layout>[data-block="stats"] .stat{border-radius:8px;background:#fff}
 @media(max-width:540px){.deep-data-layout:is([data-data-layout="paper"],[data-data-layout="grid"],[data-data-layout="inbox"],[data-data-layout="ledger"]),#monocle .deep-data-layout[data-data-layout="paper"]{grid-template-columns:minmax(0,1fr)}.deep-data-layout[data-data-layout="ledger"]>[data-block="stats"],.deep-data-layout[data-data-layout="inbox"]>[data-block="stats"],.deep-data-layout[data-data-layout="grid"]>[data-block="stats"],.deep-data-layout[data-data-layout="paper"]>[data-block="stats"]{grid-template-columns:repeat(3,minmax(0,1fr));padding:3px}.deep-data-layout>[data-block="stats"] .stat{padding:5px}.deep-data-layout>[data-block="stats"] .stat h3{font-size:11px}}
+
+/* A compact role-based type system across each of the original-style HTML reports, with local fallbacks. */
+:where(.orig-fonts){font-family:var(--ob) !important}
+.orig-fonts :where(*){font-family:inherit !important}
+.orig-fonts :is(h1,h2,h3,h4,.hero-copy h1,.card-title,.flintCopy .brief strong){font-family:var(--ot) !important}
+.orig-fonts :is(.mono,.idx,.over,.eyebrow,.kicker,.edition,.ref,.legend,.outline,.source>small,.tabcard>small,.grid-art small,.hero-stat>strong,.metric>strong,.stat strong,.deep-values strong,.deep-number-spread strong,.deep-table td,.deep-phase-num,.deep-board-output,.rangeRead,.lookValues strong,.bar b,.barcol>b,.proofFrame strong){font-family:var(--od) !important}
+.orig-fonts :is(.flow,.flowview,.deep-flow-graphic) :is(text,tspan){font-family:var(--ob) !important}
+.orig-fonts :is(h1,h2){font-weight:var(--ow)}
+.orig-fonts :is(.hero,.altHero,.catHero,.flintCopy,.mini) h1{font-size:clamp(32px,6.15vw,var(--oh1));line-height:1.08;letter-spacing:-.036em;text-wrap:balance}
+.orig-fonts :is(.sectionhead,.deep-evidence,.deep-process) h2{font-size:clamp(25px,4.35vw,var(--oh2));line-height:1.22;letter-spacing:-.025em;text-wrap:balance}
+.orig-fonts :is(.hero-copy,.flintCopy,.altHero,.deep-evidence,.deep-process,.decision,.catBody) p:not(.mono,.over,.kicker,.deep-panel-title,.wb-caption){font-size:var(--op);line-height:var(--ol);letter-spacing:normal}
+.orig-fonts :is(.hero-stat>strong,.metric>strong,.stat strong,.deep-table td,.deep-values strong,.deep-number-spread strong,.deep-phase-num,.bar b,.barcol>b){font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
+.orig-fonts :is(.deep-button,.controls button,.sectionJump a){font-size:clamp(11px,1.4vw,13px);line-height:1.4}
+.orig-fonts :is(.kicker,.eyebrow,.mono,.edition){letter-spacing:.08em}
+.orig-fonts :is(.deep-panel-title,.deep-phase h3,.deep-phase summary){line-height:1.4}
+.orig-fonts .deep-values span{font-size:clamp(10px,1.4vw,12px)}
+.orig-fonts :is(.deep-content,.deep-board-view){min-width:0}
+.orig-fonts .deep-board-view:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* Authored roles stay shared; the spacing, hierarchy and visual treatment stay specific to each layout. */
+.blue-teal.orig-fonts .hero-art{padding-top:33px}.blue-teal.orig-fonts .hero-stat>strong{line-height:1}.blue-teal.orig-fonts .deep-phase{border-left:3px solid #188272}.blue-teal.orig-fonts .reading{border-top:2px solid #188272}
+.cobalt.orig-fonts .hero-stat>strong{font-size:clamp(66px,12vw,146px);letter-spacing:-.065em}.cobalt.orig-fonts .deep-values{border-bottom:1px solid var(--line)}.cobalt.orig-fonts .boardtop{border-bottom:2px solid var(--accent)}
+.forest.orig-fonts .hero h1{letter-spacing:.01em;line-height:1.2}.forest.orig-fonts .reading p{line-height:1.85}.forest.orig-fonts .deep-phases{border-left:3px double var(--accent)}.forest.orig-fonts .flowview text{letter-spacing:.035em}
+#flint.orig-fonts .lead{padding-block:4px;line-height:1.75}#flint.orig-fonts .ref{font-size:11px;font-weight:700}#flint.orig-fonts .evidence h2{font-size:23px;line-height:1.32}#flint.orig-fonts .evidence .source b{font-size:14px}
+#catalog.orig-fonts .tabcard>strong{font-size:clamp(13px,2.05vw,22px);line-height:1.34}#catalog.orig-fonts .drawer{gap:8px}#catalog.orig-fonts .searchState{font-size:12px}#catalog.orig-fonts .deep-table td{color:#503923}
+#rain.orig-fonts .rangeRead{line-height:1.52}#rain.orig-fonts .rainIndex .sectionJump a{padding:6px 8px}#rain.orig-fonts .deep-evidence-panel{padding-inline:clamp(12px,2.6vw,24px)}
+#night.orig-fonts .track button{font-size:12px;line-height:1.35}#night.orig-fonts #stageNote{font-size:13px;line-height:1.65}#night.orig-fonts .deep-board-tools .deep-button{border-color:#617899}
+#maison.orig-fonts .mini h1 em{font-family:var(--oa)!important;font-size:.79em;letter-spacing:.01em}#maison.orig-fonts .lookValues strong{font-weight:400;letter-spacing:-.035em}#maison.orig-fonts .deep-number-spread{gap:10px}
+#trail.orig-fonts #trail-decision h1{font-size:clamp(36px,7.8vw,85px);line-height:.99;letter-spacing:-.049em}#trail.orig-fonts .trailTop{font-size:12px}#trail.orig-fonts .deep-viz[data-viz="frames"] .deep-values{gap:8px}
+#kinetic.orig-fonts .editorHero h1{font-size:clamp(35px,8.2vw,96px);line-height:1;letter-spacing:-.055em}#kinetic.orig-fonts .outline{font-size:clamp(14px,3vw,37px);line-height:1.14;letter-spacing:.05em;white-space:normal;overflow-wrap:anywhere}#kinetic.orig-fonts .deep-number-spread strong{letter-spacing:-.045em}
+@media(max-width:500px){.orig-fonts .deep-evidence-panel .deep-values{gap:4px}.orig-fonts :is(.hero-copy,.flintCopy,.altHero,.deep-evidence,.deep-process,.decision,.catBody) p:not(.mono,.over,.kicker,.deep-panel-title,.wb-caption){line-height:1.67}#catalog.orig-fonts .drawer{gap:4px}#maison.orig-fonts .deep-number-spread{gap:5px}}
+
+/* Emphasis is built with the same face rather than adding another family. */
+.cobalt.orig-fonts .hero-stat>strong{font-weight:850;text-shadow:0 2px 0 #15276020}
+#flint.orig-fonts .brief strong{font-weight:750}
+#night.orig-fonts .track button[aria-pressed=true]{font-weight:720}
+#trail.orig-fonts .trailTop b{font-weight:800}
+
+#work[data-original-chrome]>.top{font-family:var(--oc)!important}
+#work[data-original-chrome]>.top :where(*){font-family:inherit!important}
 </style></head><body class="cobalt"><header class="rail"><a class="brand" href="#top"><i></i>工作样本<span>FIELD REPORT / 01</span></a><nav aria-label="报告目录"><a href="#top">01 决策摘要</a><a href="#evidence">02 数据证据</a><a href="#workflow">03 执行流程</a></nav><span class="fiction">虚构样例 · 钴蓝刻度</span></header><main><section class="hero" id="top" data-shot="cover"><div class="hero-copy"><span class="eyebrow">01 / 决策摘要　·　六周试点复盘</span><h1>采购异常处理<br><em>试点复盘</em></h1><p>建议扩大试点，不立即全量。下一轮纳入两个新团队，保留人工复核，并以时效和错派率作为扩围门槛。</p><div class="hero-meta"><span>呈报对象：运营负责人</span><span>示例材料｜非真实经营数据</span></div><a class="cta" href="#evidence">查看试点证据 <span aria-hidden="true">↓</span></a></div><aside class="hero-art"><div class="grid-art" aria-hidden="true"></div><div class="hero-stat"><span>试点末周 · 处理时长中位数</span><strong>29<small> 小时</small></strong><div>基线 48 小时 <b>下降 39.6%</b></div></div><div class="cobalt-ticks" aria-label="六周处理中位数，单位小时：48、43、40、36、32、29" role="img"><span><b>48</b><i style="--h:0.960"></i></span><span><b>43</b><i style="--h:0.860"></i></span><span><b>40</b><i style="--h:0.800"></i></span><span><b>36</b><i style="--h:0.720"></i></span><span><b>32</b><i style="--h:0.640"></i></span><span><b>29</b><i style="--h:0.580"></i></span></div><div class="hero-card"><span>本次需要拍板</span><strong>扩大试点，不立即全量</strong><p>两团队 · 两周观察 · 人工兜底</p></div></aside></section><section id="evidence" data-shot="evidence"><div class="sectionhead"><span class="eyebrow">02 / 数据证据</span><h2>时效改善，效果仍需验证</h2><p>基线为第 1 周，试点末期为第 6 周；这是前后对比，不是因果估计。</p></div><div class="metrics"><article class="metric"><span class="idx">01 / METRIC</span><h3>处理时长中位数</h3><strong>29 小时</strong><span>基线 48 小时 <b>−19 小时</b></span></article><article class="metric"><span class="idx">02 / METRIC</span><h3>24 小时内分派率</h3><strong>94%</strong><span>基线 82% <b>+12 个百分点</b></span></article><article class="metric"><span class="idx">03 / METRIC</span><h3>7 天结案率</h3><strong>85%</strong><span>基线 71% <b>+14 个百分点</b></span></article></div><div class="evidence-grid"><figure class="chart"><figcaption>每周处理时长中位数 <small>小时</small></figcaption><div class="bars" role="img" aria-label="六周依次为48、43、40、36、32、29小时"><div class="barcol"><b>48</b><div class="bar" style="--v:96%"></div><span>第1周</span></div><div class="barcol"><b>43</b><div class="bar" style="--v:86%"></div><span>第2周</span></div><div class="barcol"><b>40</b><div class="bar" style="--v:80%"></div><span>第3周</span></div><div class="barcol"><b>36</b><div class="bar" style="--v:72%"></div><span>第4周</span></div><div class="barcol"><b>32</b><div class="bar" style="--v:64%"></div><span>第5周</span></div><div class="barcol"><b>29</b><div class="bar" style="--v:58%"></div><span>第6周</span></div></div></figure><div class="reading"><span class="eyebrow">阅读提示</span><h3>先看改善，再看边界</h3><p>以异常单为单位统计。24 小时内分派率用当周新建单作分母；7 天结案率仅在观察满 7 天的异常单上计算。</p><p>第 1 周 120 单，第 6 周 126 单。尚未设立同期对照，不能排除团队熟练度、工单结构变化等解释。</p></div></div></section><section id="workflow" data-shot="workflow"><div class="sectionhead"><span class="eyebrow">03 / 执行流程</span><h2>规则分流，人工兜底</h2><p>只有材料齐全才进入自动分派；补证后必须回到校验，不允许直接结案。</p></div><div class="board"><div class="boardtop"><strong>异常处理流程</strong><div class="controls" aria-label="流程图缩放"><button type="button" data-zoom="out" aria-label="缩小">−</button><output id="zoom-value" aria-live="polite">100%</output><button type="button" data-zoom="in" aria-label="放大">＋</button><button type="button" data-zoom="reset">还原</button></div></div><div class="flowview" tabindex="0" aria-label="流程图画布，可滚动，桌面可拖拽"><svg id="flow" viewBox="0 0 1030 341" role="img" aria-labelledby="flowTitle flowDesc"><title id="flowTitle">采购异常处理流程</title><desc id="flowDesc">收到异常后检查信息。齐全则自动分派并复核结案。不齐全则人工补证后返回校验。</desc><defs><marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1l10 5-10 5z" fill="var(--accent)"/></marker></defs><path class="edge" d="M240 181H310" marker-end="url(#arrow)"/><path class="edge" d="M460 167H493V96H540" marker-end="url(#arrow)"/><text class="edge-label" x="499" y="118">是</text><path class="edge" d="M460 192H494V266H540" marker-end="url(#arrow)"/><text class="edge-label" x="500" y="243">否</text><path class="edge" d="M615 302V323H385V217" marker-end="url(#arrow)"/><text class="edge-label" x="420" y="315">补齐后重验</text><path class="edge" d="M690 96H790" marker-end="url(#arrow)"/><g class="node"><rect x="90" y="145" width="150" height="72" rx="11"/><text x="104" y="174">收到异常</text><text class="node-sub" x="104" y="198">自动建单</text></g><g class="node"><rect x="310" y="145" width="150" height="72" rx="11"/><text x="324" y="174">信息齐全？</text><text class="node-sub" x="324" y="198">规则校验</text></g><g class="node"><rect x="540" y="60" width="150" height="72" rx="11"/><text x="554" y="89">自动分派</text><text class="node-sub" x="554" y="113">24 小时内</text></g><g class="node"><rect x="540" y="230" width="150" height="72" rx="11"/><text x="554" y="259">人工补证</text><text class="node-sub" x="554" y="283">回到规则校验</text></g><g class="node"><rect x="790" y="60" width="150" height="72" rx="11"/><text x="804" y="89">复核结案</text><text class="node-sub" x="804" y="113">保留证据</text></g></svg></div></div><div class="decision"><div><span class="eyebrow">建议通过的门槛</span><h3>分派率 ≥ 90%；错派率 ≤ 3%</h3><p>新增两个团队，连续观察两周；错派率以抽检的已分派工单为分母，越线则暂停扩围，保留人工分派。</p></div><ol><li>试点第 1 周：运营对齐例外规则</li><li>试点第 2 周：质量同学抽查错派</li><li>试点结束：负责人决定是否扩围</li></ol></div></section><footer>工作样本 / 01 <span>全篇数据与流程均为虚构示例，不用于业务判断。</span></footer></main><script>(()=>{const v=document.querySelector('.flowview'),svg=document.querySelector('#flow'),label=document.querySelector('#zoom-value');let z=1,origin;document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{z=b.dataset.zoom==='reset'?1:Math.max(.75,Math.min(2.5,z+(b.dataset.zoom==='in'?.25:-.25)));svg.style.setProperty('--zoom',z);label.textContent=Math.round(z*100)+'%';if(z===1&&b.dataset.zoom==='reset')v.scrollTo(0,0)}));v.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;origin=[e.clientX,e.clientY,v.scrollLeft,v.scrollTop];v.setPointerCapture(e.pointerId);v.dataset.drag='1'});v.addEventListener('pointermove',e=>{if(origin)v.scrollTo(origin[2]+origin[0]-e.clientX,origin[3]+origin[1]-e.clientY)});for(const event of ['pointerup','lostpointercapture','pointercancel'])v.addEventListener(event,()=>{origin=null;delete v.dataset.drag})})();
 
 (function(){
 "use strict";
 const spec={"cobalt":["grid","axis","display","sans","mono",780,54,38,15,"六周数值刻度","分支与回流刻度","still"]};
+const originalType={"cobalt":{"title":"Manrope,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif","body":"\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif","detail":"\"JetBrains Mono\",\"Cascadia Mono\",Consolas,\"Microsoft YaHei\",\"Noto Sans CJK SC\",monospace","heading":780,"h1":57,"h2":37,"bodyPx":15,"leading":1.59,"tuning":"主数字与周次刻度由同一等宽字体承担，表格与流程对齐。"}};
 const weeks=[48,43,40,36,32,29];
 const phases=[
  ["收件","收到异常后自动建单，进入资料校验。"],
@@ -317,6 +357,12 @@ for(const [id,[chartStyle,flowStyle,head,body,num,weight,titleSize,sectionSize,b
  const base=document.body.classList.contains(id)&&document.querySelector('[data-shot="evidence"]');
  const root=base?document.body:document.getElementById(id);if(!root)continue;
  root.classList.add('full-refined');root.dataset.deepMotion=motion;
+ const profile=originalType[id];
+ if(profile){
+  root.classList.add('orig-fonts');
+  const tokens={ot:profile.title,ob:profile.body,od:profile.detail,oa:profile.accent||profile.title,ow:profile.heading,oh1:profile.h1+'px',oh2:profile.h2+'px',op:profile.bodyPx+'px',ol:profile.leading};
+  for(const [key,value] of Object.entries(tokens))root.style.setProperty('--'+key,value);
+ }
  set(root,'title-font',fonts[head]);set(root,'text-font',fonts[body]);set(root,'num-font',fonts[num]);set(root,'weight',weight);
  for(const [key,v] of [['title-size',titleSize],['section-size',sectionSize],['body-size',bodySize]])set(root,key,v+'px');
  let data,flow;
@@ -327,6 +373,16 @@ for(const [id,[chartStyle,flowStyle,head,body,num,weight,titleSize,sectionSize,b
  }else if(id==='flint'){data=root.querySelector('section:has([data-block="bars"])');flow=root.querySelector('section:has([data-block="flow"])');}else if(id==='catalog'){data=document.getElementById('card-metrics');flow=document.getElementById('card-flow');}else{data=document.getElementById(id+'-data');flow=document.getElementById(id+'-flow');}
  const parent=data?.parentElement;if(parent&&flow?.parentElement===parent&&parent.matches('.dash,.paperGrid,.sky-evidence'))parent.classList.add('deep-content');
  evidence(data,chartStyle,dataTitle,id);process(flow,flowStyle,flowTitle);
+}
+const chrome=document.getElementById('work');
+if(chrome){
+ const syncChrome=()=>{
+  const orig=Object.keys(originalType).find(id=>chrome.classList.contains(id));
+  chrome.toggleAttribute('data-original-chrome',Boolean(orig));
+  if(orig)chrome.style.setProperty('--oc',originalType[orig].body);else chrome.style.removeProperty('--oc');
+ };
+ syncChrome();
+ new MutationObserver(syncChrome).observe(chrome,{attributes:true,attributeFilter:['class']});
 }
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add('deep-enter');observer.unobserve(e.target)}}},{threshold:.12});

@@ -52,7 +52,7 @@ with sync_playwright() as p:
       if(previous)previous.remove();
       const css=document.createElement('style');
       css.id='gallery-shot';
-      css.textContent='main section:not([data-shot="'+shot+'"]),footer{display:none}.rail{position:static!important;display:flex!important;flex-direction:row!important;align-items:center!important;width:auto!important;padding:14px 5%!important;gap:18px!important}.rail nav{flex-direction:row!important}.rail .fiction{margin-top:0!important}.brand span{width:auto!important;margin-left:0!important}.blue-teal main{margin-left:0!important}section{max-width:none!important;min-height:0!important;padding-block:31px!important}.hero{min-height:655px!important}#workflow .flowview{max-height:343px}#workflow .flowview svg{max-height:330px}';
+      css.textContent='main section:not([data-shot="'+shot+'"]),footer{display:none!important}.rail{position:static!important;display:flex!important;flex-direction:row!important;align-items:center!important;width:auto!important;padding:14px 5%!important;gap:18px!important}.rail nav{flex-direction:row!important}.rail .fiction{margin-top:0!important}.brand span{width:auto!important;margin-left:0!important}.blue-teal main{margin-left:0!important}section{max-width:none!important;min-height:0!important;padding-block:31px!important}.hero{min-height:655px!important}#workflow .flowview{max-height:343px}#workflow .flowview svg{max-height:330px}';
       document.head.append(css);
       window.scrollTo(0,0);
      }""",shot)

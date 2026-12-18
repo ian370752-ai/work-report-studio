@@ -1,0 +1,22 @@
+{
+  "families": {
+    "ui": {"name":"苹方 / 微软雅黑","stack":"\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif"},
+    "editorial": {"name":"宋体系","stack":"\"Songti SC\",\"Noto Serif CJK SC\",SimSun,serif"},
+    "display": {"name":"Manrope / 苹方","stack":"Manrope,\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",system-ui,sans-serif"},
+    "mono": {"name":"JetBrains Mono / 等宽","stack":"\"JetBrains Mono\",\"Cascadia Mono\",Consolas,\"Microsoft YaHei\",\"Noto Sans CJK SC\",monospace"},
+    "classic": {"name":"Times New Roman / 乔治亚","stack":"\"Times New Roman\",Georgia,\"Noto Serif CJK SC\",SimSun,serif"},
+    "caption": {"name":"Didot / 乔治亚","stack":"Didot,Georgia,\"Times New Roman\",serif"}
+  },
+  "styles": {
+    "blue-teal":{"title":"ui","body":"ui","detail":"mono","heading":690,"h1":52,"h2":35,"bodyPx":15,"leading":1.65,"tuning":"统一蓝绿工作区的卡片标题和正文，数字及操作状态对齐。"},
+    "cobalt":{"title":"display","body":"ui","detail":"mono","heading":780,"h1":57,"h2":37,"bodyPx":15,"leading":1.59,"tuning":"主数字与周次刻度由同一等宽字体承担，表格与流程对齐。"},
+    "forest":{"title":"editorial","body":"editorial","detail":"classic","heading":600,"h1":52,"h2":36,"bodyPx":16,"leading":1.83,"tuning":"窄正文栏、疏行与双横线刊头一体化，流程节点不另换黑体。"},
+    "flint":{"title":"editorial","body":"ui","detail":"classic","heading":670,"h1":54,"h2":34,"bodyPx":15,"leading":1.72,"tuning":"引用编号、数字与证据卡压在同一阅读节奏上；引文和旁注不另用一套字体。"},
+    "catalog":{"title":"editorial","body":"editorial","detail":"mono","heading":650,"h1":54,"h2":34,"bodyPx":15,"leading":1.67,"tuning":"卡签、借阅票、流程说明共用宋体系，档案号与表格数字单独对齐。"},
+    "rain":{"title":"ui","body":"ui","detail":"mono","heading":720,"h1":53,"h2":35,"bodyPx":15,"leading":1.65,"tuning":"按同一基线分配正文、索引与说明栏，周次与编号保持等宽。"},
+    "night":{"title":"ui","body":"ui","detail":"mono","heading":690,"h1":53,"h2":35,"bodyPx":15,"leading":1.66,"tuning":"工程日志和流程节点排版统一，减少暗底上不必要的细字。"},
+    "maison":{"title":"editorial","body":"ui","detail":"classic","accent":"caption","heading":550,"h1":62,"h2":38,"bodyPx":15,"leading":1.69,"tuning":"仅封面英文斜体采用第四类，中文标题、正文和规格数字仍各自统一。"},
+    "trail":{"title":"display","body":"ui","detail":"mono","heading":820,"h1":76,"h2":40,"bodyPx":15,"leading":1.62,"tuning":"海报大字、分镜小字和截图替身文字各归其位；边框与图表标签对齐。"},
+    "kinetic":{"title":"display","body":"ui","detail":"mono","heading":860,"h1":79,"h2":42,"bodyPx":16,"leading":1.66,"tuning":"描边字与章号不再引入第四套；小屏自动折行保留画面节奏。"}
+  }
+}

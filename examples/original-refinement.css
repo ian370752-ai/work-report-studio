@@ -1,0 +1,38 @@
+/* A compact role-based type system across each of the original-style HTML reports, with local fallbacks. */
+:where(.orig-fonts){font-family:var(--ob) !important}
+.orig-fonts :where(*){font-family:inherit !important}
+.orig-fonts :is(h1,h2,h3,h4,.hero-copy h1,.card-title,.flintCopy .brief strong){font-family:var(--ot) !important}
+.orig-fonts :is(.mono,.idx,.over,.eyebrow,.kicker,.edition,.ref,.legend,.outline,.source>small,.tabcard>small,.grid-art small,.hero-stat>strong,.metric>strong,.stat strong,.deep-values strong,.deep-number-spread strong,.deep-table td,.deep-phase-num,.deep-board-output,.rangeRead,.lookValues strong,.bar b,.barcol>b,.proofFrame strong){font-family:var(--od) !important}
+.orig-fonts :is(.flow,.flowview,.deep-flow-graphic) :is(text,tspan){font-family:var(--ob) !important}
+.orig-fonts :is(h1,h2){font-weight:var(--ow)}
+.orig-fonts :is(.hero,.altHero,.catHero,.flintCopy,.mini) h1{font-size:clamp(32px,6.15vw,var(--oh1));line-height:1.08;letter-spacing:-.036em;text-wrap:balance}
+.orig-fonts :is(.sectionhead,.deep-evidence,.deep-process) h2{font-size:clamp(25px,4.35vw,var(--oh2));line-height:1.22;letter-spacing:-.025em;text-wrap:balance}
+.orig-fonts :is(.hero-copy,.flintCopy,.altHero,.deep-evidence,.deep-process,.decision,.catBody) p:not(.mono,.over,.kicker,.deep-panel-title,.wb-caption){font-size:var(--op);line-height:var(--ol);letter-spacing:normal}
+.orig-fonts :is(.hero-stat>strong,.metric>strong,.stat strong,.deep-table td,.deep-values strong,.deep-number-spread strong,.deep-phase-num,.bar b,.barcol>b){font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
+.orig-fonts :is(.deep-button,.controls button,.sectionJump a){font-size:clamp(11px,1.4vw,13px);line-height:1.4}
+.orig-fonts :is(.kicker,.eyebrow,.mono,.edition){letter-spacing:.08em}
+.orig-fonts :is(.deep-panel-title,.deep-phase h3,.deep-phase summary){line-height:1.4}
+.orig-fonts .deep-values span{font-size:clamp(10px,1.4vw,12px)}
+.orig-fonts :is(.deep-content,.deep-board-view){min-width:0}
+.orig-fonts .deep-board-view:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* Authored roles stay shared; the spacing, hierarchy and visual treatment stay specific to each layout. */
+.blue-teal.orig-fonts .hero-art{padding-top:33px}.blue-teal.orig-fonts .hero-stat>strong{line-height:1}.blue-teal.orig-fonts .deep-phase{border-left:3px solid #188272}.blue-teal.orig-fonts .reading{border-top:2px solid #188272}
+.cobalt.orig-fonts .hero-stat>strong{font-size:clamp(66px,12vw,146px);letter-spacing:-.065em}.cobalt.orig-fonts .deep-values{border-bottom:1px solid var(--line)}.cobalt.orig-fonts .boardtop{border-bottom:2px solid var(--accent)}
+.forest.orig-fonts .hero h1{letter-spacing:.01em;line-height:1.2}.forest.orig-fonts .reading p{line-height:1.85}.forest.orig-fonts .deep-phases{border-left:3px double var(--accent)}.forest.orig-fonts .flowview text{letter-spacing:.035em}
+#flint.orig-fonts .lead{padding-block:4px;line-height:1.75}#flint.orig-fonts .ref{font-size:11px;font-weight:700}#flint.orig-fonts .evidence h2{font-size:23px;line-height:1.32}#flint.orig-fonts .evidence .source b{font-size:14px}
+#catalog.orig-fonts .tabcard>strong{font-size:clamp(13px,2.05vw,22px);line-height:1.34}#catalog.orig-fonts .drawer{gap:8px}#catalog.orig-fonts .searchState{font-size:12px}#catalog.orig-fonts .deep-table td{color:#503923}
+#rain.orig-fonts .rangeRead{line-height:1.52}#rain.orig-fonts .rainIndex .sectionJump a{padding:6px 8px}#rain.orig-fonts .deep-evidence-panel{padding-inline:clamp(12px,2.6vw,24px)}
+#night.orig-fonts .track button{font-size:12px;line-height:1.35}#night.orig-fonts #stageNote{font-size:13px;line-height:1.65}#night.orig-fonts .deep-board-tools .deep-button{border-color:#617899}
+#maison.orig-fonts .mini h1 em{font-family:var(--oa)!important;font-size:.79em;letter-spacing:.01em}#maison.orig-fonts .lookValues strong{font-weight:400;letter-spacing:-.035em}#maison.orig-fonts .deep-number-spread{gap:10px}
+#trail.orig-fonts #trail-decision h1{font-size:clamp(36px,7.8vw,85px);line-height:.99;letter-spacing:-.049em}#trail.orig-fonts .trailTop{font-size:12px}#trail.orig-fonts .deep-viz[data-viz="frames"] .deep-values{gap:8px}
+#kinetic.orig-fonts .editorHero h1{font-size:clamp(35px,8.2vw,96px);line-height:1;letter-spacing:-.055em}#kinetic.orig-fonts .outline{font-size:clamp(14px,3vw,37px);line-height:1.14;letter-spacing:.05em;white-space:normal;overflow-wrap:anywhere}#kinetic.orig-fonts .deep-number-spread strong{letter-spacing:-.045em}
+@media(max-width:500px){.orig-fonts .deep-evidence-panel .deep-values{gap:4px}.orig-fonts :is(.hero-copy,.flintCopy,.altHero,.deep-evidence,.deep-process,.decision,.catBody) p:not(.mono,.over,.kicker,.deep-panel-title,.wb-caption){line-height:1.67}#catalog.orig-fonts .drawer{gap:4px}#maison.orig-fonts .deep-number-spread{gap:5px}}
+
+/* Emphasis is built with the same face rather than adding another family. */
+.cobalt.orig-fonts .hero-stat>strong{font-weight:850;text-shadow:0 2px 0 #15276020}
+#flint.orig-fonts .brief strong{font-weight:750}
+#night.orig-fonts .track button[aria-pressed=true]{font-weight:720}
+#trail.orig-fonts .trailTop b{font-weight:800}
+
+#work[data-original-chrome]>.top{font-family:var(--oc)!important}
+#work[data-original-chrome]>.top :where(*){font-family:inherit!important}
