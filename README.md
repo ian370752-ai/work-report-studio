@@ -1,6 +1,41 @@
 # 职场汇报 HTML Skill
 
-发一个链接、一份文档、几句话或几张图片，助手先确认汇报需求，用同一份真实内容给出三套可打开的推荐预览。你选定后再做完整稿、验收并交付可下载的 HTML。**这是通用 Skill，不是工作台。Pages 仅公开虚构样例，正式汇报不会自动发布。**
+**把飞书文档、几句要点、截图或画板，做成一份可以离线打开的中文汇报。** 先用你的真实内容看三套方向，选定后再做完整稿。不需要打开工作台，也不会自动公开。
+
+[在线试玩样例](https://ian370752-ai.github.io/work-report-studio/) · [安装](#快速安装) · [看三个案例](#三个汇报案例) · [全部风格](#样例画廊)
+
+## 能帮你做什么
+
+- **把关键信息放到听众最先看的地方。** 给负责人看就先讲要拍板什么；做数据复盘就先亮结果，再交代数据口径和边界。原文不能动，也可以只改设计。
+- **不用靠“高级一点”来猜风格。** 确认听众、内容边界、字体和信息密度后，默认给三套可打开的预览。三套用同一份真实标题、正文和图表，换的是结构和阅读重点，不只是颜色。
+- **把飞书画板变成网页里的流程图。** 用原生 HTML/SVG 重绘可读节点、分支和回流，核对连线方向；不贴整张截图，不猜看不清的内容。
+- **选中后还能改字，最后拿到一个 HTML。** 核对实际打开的文件、字体、配色和动效，附简短验收记录。默认不发布，也不改源文档。
+
+## 快速安装
+
+适用于支持 Skills 的 Codex 或其他 Agent。复制整段，不需要部署网站。
+
+```text
+请帮我安装「职场汇报 HTML」Skill（work-report-html）：
+
+https://github.com/ian370752-ai/work-report-studio/tree/main/skills/work-report-html
+
+请先识别你当前运行在哪个 Agent 和哪个环境，再把整个 work-report-html 文件夹安装到这个 Agent 的用户级 Skill 目录，让我在不同项目中都能使用。保留 SKILL.md、references 和随附资源的目录结构，只安装这个 Skill，不需要创建网站或部署 GitHub Pages。
+
+如果已有同名 Skill，请先确认是同一个项目，再询问我是否更新。安装后请验证 Agent 能发现 work-report-html，并告诉我怎么调用。如果当前环境不能安装，请说明卡在哪一步，不要报成已安装。
+```
+
+安装后可以说：**「用 `$work-report-html` 读这份飞书文档，汇报给运营负责人。原文和数字不要动，先给我看三套预览。」**
+
+## 三个汇报案例
+
+下面用的是**同一份虚构采购试点材料**，便于对比不同的阅读方式，不是真实经营案例。
+
+| 产品评审 · 澄蓝协作 | 数据复盘 · 钴蓝刻度 | 流程交接 · 松墨长读 |
+| :--- | :--- | :--- |
+| [![澄蓝协作：首屏决策](examples/blue-teal/cover.png)](https://ian370752-ai.github.io/work-report-studio/#blue-teal) | [![钴蓝刻度：数据证据](examples/cobalt/evidence.png)](https://ian370752-ai.github.io/work-report-studio/#cobalt) | [![松墨长读：执行流程](examples/forest/workflow.png)](https://ian370752-ai.github.io/work-report-studio/#forest) |
+| **先让负责人拍板。** 首屏先交代「扩围，不全量」，再引导看依据和流程。 | **让数字和口径一起出现。** 指标、趋势和统计范围放在同一节，不把前后变化说成因果。 | **让接手的人沿着规则走。** 原生流程图把自动分派、人工补证和回到校验画清楚。 |
+| [打开案例 ↗](https://ian370752-ai.github.io/work-report-studio/#blue-teal) | [打开案例 ↗](https://ian370752-ai.github.io/work-report-studio/#cobalt) | [打开案例 ↗](https://ian370752-ai.github.io/work-report-studio/#forest) |
 
 <!-- report-gallery:start -->
 ## 样例画廊
@@ -81,66 +116,16 @@
 </details>
 <!-- report-gallery:end -->
 
-## 可定制风格
+## 内容能改多少？
 
-[打开汇报样例画廊](https://ian370752-ai.github.io/work-report-studio/)，电脑端左侧两列常驻：第一列选大类或工具，第二列选具体风格或工具细项。拖动每列右侧边界可收窄或拉宽，双击恢复默认宽度；手机端用两条常驻的横向导航。仍可跨类搜索风格、用途和颜色。每套可打开「风格提示词」自行修改，也可下载当前离线 HTML 作为下一轮优化起点。所有风格使用同一份虚构试点材料；[查看逐套设计规则、配色和提示词](skills/work-report-html/references/spacedesign-presets.json)。
+| 模式 | 可以做什么 |
+| :--- | :--- |
+| **只改设计** | 保留原文、数字和章节顺序，调整视觉与布局。 |
+| **帮我提炼** | 压缩和重组内容，把结论与待决策项提前；事实、数字口径和锁定内容不改。 |
+| **原封不动转 HTML** | 忠实转换文字、层级、表格、媒体和画板关系。 |
 
-只发布公开的虚构样例，不部署用户生成的正式汇报。样例以独立的中文名称展示，并注明适用场景、设计特点和配色。
+[交付验收清单](skills/work-report-html/references/acceptance.md) · [飞书画板重绘](skills/work-report-html/references/whiteboards.md) · [预览改字与回传](skills/work-report-html/references/preview-editing.md) · [技能入口](skills/work-report-html/SKILL.md)
 
-## 三种内容处理方式
+手动安装：复制整个 `skills/work-report-html/` 到 Agent 的技能目录；只想在当前 Codex 项目启用，也可放进项目的 `.agents/skills/`。
 
-- **只改设计**：保留原文、数字和章节顺序，只改视觉。
-- **帮我提炼**：可压缩、重组、突出决策；事实、数字口径和锁定内容不改。
-- **原封不动转 HTML**：忠实转换文字、层级、表格、媒体和画板关系。
-
-## 能帮你做什么
-
-- **适配不同材料**：飞书、其他文档或 PDF、文字要点、截图和图片都可以混用。链接打不开，就用已提供的材料继续；只在必要时请你补可访问的文件、截图或文字。
-- **只问有用的问题**：给谁看、希望听众理解或决定什么、哪些原文和数据必须保留。接着确认内容处理方式、字体、密度、风格与配色；未定项给默认建议，已明确的不再问。布局由预览给建议。
-- **三案预览，再做完整稿**：同一真实标题、正文和难点，给首推、稳妥备选和不同结构的版本，不做三份仅换色的稿。选中后才做完整稿，并支持预览改字；本地文件修改清单需发回原对话，不会自动同步，也可直接在对话说怎么改。当前稿确认后，再附验收记录、交付离线 HTML。不自动公开。
-- **画板用网页原生图呈现**：有画板或流程截图时，把可读节点、连线、方向和图例重绘为 HTML/SVG。保留原意，不把整张截图贴上去，也不根据模糊图猜数据。
-
-## 试着这样说
-
-> 读这份飞书文档，按文档里的要求给负责人做一份 HTML 汇报。先给我看预览，确认后再导出。
-
-> 这几句话是本周项目进展，这三张截图是界面变化。帮我确认还缺什么，做一份可打开的 HTML 汇报。
-
-## 复制给 Agent 安装
-
-把下面整段发给你的 Agent。它需要支持 Skills，并能写入你打算使用的环境。
-
-```text
-请帮我安装「职场汇报 HTML」Skill（work-report-html）：
-
-https://github.com/ian370752-ai/work-report-studio/tree/main/skills/work-report-html
-
-请先识别你当前运行在哪个 Agent 和哪个环境，再把整个 work-report-html 文件夹安装到这个 Agent 的用户级 Skill 目录，让我在不同项目中都能使用。保留 SKILL.md、references 和 assets 的目录结构，只安装这个 Skill，不需要创建网站或部署 GitHub Pages。
-
-如果已有同名 Skill，请先确认是同一个项目，再询问我是否更新。安装后请验证 Agent 能发现 work-report-html，并告诉我怎么调用。如果当前环境不能安装，请说明卡在哪一步，不要报成已安装。
-```
-
-## 手动安装与使用指南
-
-将 `skills/work-report-html/` 整个目录复制到支持 `SKILL.md` 的助手的技能目录，例如 Codex 项目的 `.agents/skills/`。然后在会话里用 `$work-report-html` 或直接说明汇报任务。也可让助手读取目录里的 [SKILL.md](skills/work-report-html/SKILL.md)。
-
-[通用画板重绘与验收](skills/work-report-html/references/whiteboards.md)覆盖流程图、思维导图、关系图及混合画板，并要求区分内容源和视觉参考，逐条核对原图节点和连线。风格不强制统一，蓝绿只是可选方案。
-
-
-[验收量表与回归用例](skills/work-report-html/references/acceptance.md) · [预览改字与回传](skills/work-report-html/references/preview-editing.md)
-
-## 维护样例画廊
-
-样例用同一份虚构材料。添加风格后，在同一个提交里更新风格清单、示例实现和生成文件：
-
-- 基础风格登记在 `examples/themes.json`；扩展风格登记在 `skills/work-report-html/references/spacedesign-presets.json`，并在 `examples/spacedesign.template.html` 中提供同 ID 的样例。每个样例还需要在 `examples/categories.json` 中归入一个大类；原样例链接不因分类而改变。
-- 运行下面第一条命令，从同一份清单重新生成画廊、根 README 和样例 README。不要手改生成的风格目录。
-
-```bash
-python scripts/build_report_examples.py
-python -m pip install playwright==1.56.0
-python -m playwright install chromium
-python scripts/capture_report_examples.py
-```
-
-`python scripts/build_report_examples.py --check` 用于确认风格名称、数量和链接已同步；GitHub Actions 同样运行此检查，遗漏生成文件会报错。浏览器脚本用于验收样例，以及生成基础样例截图。Pages 只从 `main /docs` 发布虚构样例。
+> 本地 HTML 不会自动把编辑同步回对话。可以回传修改清单，或直接在对话里说清改动。
