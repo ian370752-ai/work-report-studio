@@ -2,7 +2,7 @@
 
 样例使用同一份虚构材料，方便比较视觉。也可打开[在线样例目录](https://ian370752-ai.github.io/work-report-studio/)搜索和切换。
 
-**6 大类、29 套风格。** 在线预览可跨类搜索、修改风格提示词并下载当前 HTML。工具栏首位的「参考网站」可打开参考页；没有明确公开链接的样例会展示结构示意图，不冒充原站截图。
+**6 大类、29 套风格。** 在线预览可跨类搜索、修改风格提示词并下载当前 HTML。工具栏首位的「参考网站」可打开参考页；没有明确公开链接的样例会展示原创或原型结构示意图，不冒充原站截图。每套的风格提示词旁列出布局、排版、标志元素和交互四项参考。
 [字体样本馆](https://ian370752-ai.github.io/work-report-studio/#typography/zh)：中文标题和正文独立选字，支持按简称、字名和场景搜索；搭配英文和数字后可复制 CSS。
 [布局参考](https://ian370752-ai.github.io/work-report-studio/#layouts/all)：查看不同页面结构、适用场景和不建议使用的情况。
 [配色实验室](https://ian370752-ai.github.io/work-report-studio/#colors/all)：试配、自定义颜色并检查文字对比度。
@@ -18,8 +18,8 @@
 | 数据决策 | [钴蓝刻度](https://ian370752-ai.github.io/work-report-studio/#cobalt) | 经营复盘、增长实验、指标对照 | 把大尺寸核心数字提到封面左侧，再用高对比的六周趋势展开。 |
 | 数据决策 | [暖纸旁证](https://ian370752-ai.github.io/work-report-studio/#flint) | 管理层决策、结论需要追溯的报告 | 左侧是论点，右侧是可点的证据，引证像页边批注。 |
 | 数据决策 | [静蓝求证](https://ian370752-ai.github.io/work-report-studio/#quiet-blue) | 研究结论、方案答疑、证据型决策 | 居中段落与问答式求证栏，先说明判断，再打开证据。 |
-| 数据决策 | [靛幕速览](https://ian370752-ai.github.io/work-report-studio/#indigo) | 管理层速读、效率项目复盘 | 把结论、证据和限制放进收件箱式阅读窗，可切换查看。 |
-| 数据决策 | [云带白瓷](https://ian370752-ai.github.io/work-report-studio/#ribbon) | 跨团队业务方案、平台能力与核心指标 | 斜向流带贯穿首屏，并用可切换图表把注意力引到指标。 |
+| 数据决策 | [靛幕速览](https://ian370752-ai.github.io/work-report-studio/#indigo) | 管理层速读、效率项目复盘 | 侧边分类与阅读窗对应，按 1/2/3 也能切换摘要。 |
+| 数据决策 | [云带白瓷](https://ian370752-ai.github.io/work-report-studio/#ribbon) | 跨团队业务方案、平台能力与核心指标 | 左侧讲结论，右侧指标窗口叠在斜向流带上，下接指标证据。 |
 | 纸感研究 | [松墨长读](https://ian370752-ai.github.io/work-report-studio/#forest) | 深度调研、季度回顾 | 刊头横线、窄栏正文和边注，阅读顺序像期刊，不像一组数据卡。 |
 | 纸感研究 | [陶墨札记](https://ian370752-ai.github.io/work-report-studio/#claude) | 研究简报、风险研判、方案预审 | 暖纸宋体和居中策论，细线折叠区把正文和验收条件分开。 |
 | 纸感研究 | [亚麻图版](https://ian370752-ai.github.io/work-report-studio/#aesop) | 策略研究、运营观察、方法汇报 | 说明文字与研究图版并排，细边框和亚麻留白拉开层次。 |

@@ -11,6 +11,9 @@
 #referenceArt svg{display:block;width:100%;height:auto;margin:13px 0;border:1px solid #d5e0f2;border-radius:10px;background:#f4f7fc}
 #referenceArt figcaption{font-size:12px;color:#475d7e}.reference-tip{color:#475d7e;font-size:13px}
 @media(max-width:440px){#referenceLink,#referenceArtBtn{white-space:nowrap}.actions .pill{white-space:nowrap}}
+
+.reference-notes{display:grid;grid-template-columns:minmax(65px,.25fr) minmax(0,1fr);gap:4px 10px;font-size:12px;margin-block:10px;color:#405475}
+.reference-notes dt{font-weight:700}.reference-notes dd{margin:0}.guide{max-height:85vh;overflow:auto}
 </style></head><body>
 <div class="shell" id="shell">
 <aside class="rail primary" aria-label="一级导航">
@@ -29,7 +32,7 @@
 <div class="screen"><iframe id="report" title="职场汇报样例" sandbox="allow-scripts"></iframe><div class="toolFrames" id="toolFrames" hidden></div></div></main></div>
 <div id="announce" class="announce" role="status" aria-live="polite"></div>
 <dialog id="referenceArt" class="guide" aria-labelledby="referenceTitle"><form method="dialog"><button class="pill" type="submit" style="float:right">关闭</button></form><h2 id="referenceTitle">参考网站</h2><p id="referenceName"></p><p id="referenceTrait"></p><figure style="margin:0"><svg id="referenceDiagram" viewBox="0 0 130 103" role="img" aria-label="设计参考布局结构图"></svg><figcaption id="referenceCaption"></figcaption></figure></dialog>
-<dialog id="guide" class="guide"><form method="dialog"><button class="pill" type="submit" style="float:right">关闭</button></form><h2 id="guideTitle">风格提示词</h2><p id="guideFit"></p><p id="guideDesign"></p><p>修改后可复制给你的 Agent，也可下载 HTML 继续改。</p><textarea id="guideText" aria-label="可编辑的风格提示词"></textarea><div><button id="copyGuide" class="pill main" type="button">复制当前提示词</button></div></dialog>
+<dialog id="guide" class="guide"><form method="dialog"><button class="pill" type="submit" style="float:right">关闭</button></form><h2 id="guideTitle">风格提示词</h2><p id="guideFit"></p><p id="guideDesign"></p><dl id="guideReferenceNotes" class="reference-notes" aria-label="设计参考拆解"></dl><p>修改后可复制给你的 Agent，也可下载 HTML 继续改。</p><textarea id="guideText" aria-label="可编辑的风格提示词"></textarea><div><button id="copyGuide" class="pill main" type="button">复制当前提示词</button></div></dialog>
 <script id="presetSource" type="application/json">__DESIGN_TEMPLATE__</script>
 <script id="catalog" type="application/json">__CATALOG__</script>
 <script>
@@ -82,7 +85,9 @@ function select(){const p=toolPath();if(p)routeTool(p);else routeStyle();for(con
 window.addEventListener('message',e=>{const data=e.data,p=toolPath();if(!p||data?.type!=='studio:changed'||data.studio!==p.id||e.source!==cache.get(p.id)?.contentWindow||!tools[p.id].sections.some(x=>x[0]===data.section)||p.section===data.section)return;current.section=data.section;topLinks.get(p.id).href='#'+p.id+'/'+data.section;try{history.replaceState(null,'','#'+p.id+'/'+data.section)}catch{}draw();});
 q.addEventListener('input',draw);q.addEventListener('keydown',e=>{if(e.key==='Enter')$('detailNav').querySelector('a')?.click()});$('clear').onclick=()=>{q.value='';draw();q.focus()};
 $('copy').hidden=location.protocol==='file:';$('copy').onclick=async()=>{const url=new URL(location.href);url.hash=loadedStyle.id;try{await navigator.clipboard.writeText(url.href);$('copy').textContent='已复制';setTimeout(()=>$('copy').textContent='复制样例链接',1200)}catch{window.prompt('复制样例链接',url.href)}};
-$('guideBtn').onclick=()=>{const e=loadedStyle;if(!e)return;$('guideTitle').textContent=e.name+' / 风格提示词';$('guideFit').textContent='适用：'+e.fit+(e.palette?'；配色：'+e.palette:'');$('guideDesign').textContent='辨识点：'+e.reference.mark;$('guideText').value=e.prompt+'\n\n根据我提供的真实材料先确认听众和可改范围，给代表性预览；确认后再导出离线 HTML。保留数字口径和流程逻辑，不自动发布。';$('guide').showModal();};$('copyGuide').onclick=async()=>{const t=$('guideText');try{await navigator.clipboard.writeText(t.value);$('copyGuide').textContent='已复制';setTimeout(()=>$('copyGuide').textContent='复制当前提示词',1200)}catch{t.focus();t.select();}};
+$('guideBtn').onclick=()=>{const e=loadedStyle;if(!e)return;$('guideTitle').textContent=e.name+' / 风格提示词';$('guideFit').textContent='适用：'+e.fit+(e.palette?'；配色：'+e.palette:'');$('guideDesign').textContent='辨识点：'+e.reference.mark;
+ const list=$('guideReferenceNotes');list.replaceChildren();e.reference.notes.forEach((value,i)=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=['布局结构','字体字号','标志元素','动效交互'][i];dd.textContent=value;list.append(dt,dd)});
+ const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent='参考来源';dd.textContent=e.reference.name+(e.id==='ultramarine'?' · 官网为主题参考，未核实首屏视觉':e.reference.url?' · 公开参考链接，非品牌模板':' · 原型或原创版式，不视为原站实测');list.append(dt,dd);$('guideText').value=e.prompt+'\n\n根据我提供的真实材料先确认听众和可改范围，给代表性预览；确认后再导出离线 HTML。保留数字口径和流程逻辑，不自动发布。';$('guide').showModal();};$('copyGuide').onclick=async()=>{const t=$('guideText');try{await navigator.clipboard.writeText(t.value);$('copyGuide').textContent='已复制';setTimeout(()=>$('copyGuide').textContent='复制当前提示词',1200)}catch{t.focus();t.select();}};
 
 const widths=[null,null], key='work-report:nav-widths:v1', rails=[$('resizePrimary'),$('resizeSecondary')];
 const bounds=[[108,300],[126,440]], root=$('shell');let drag=null,shown=[176,224];

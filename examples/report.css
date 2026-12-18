@@ -27,3 +27,8 @@
 .forest .hero-stat,.forest .hero-card{border-top:1px solid #90a088;margin:0;padding-top:10px}
 .forest .hero-stat>strong{font-size:clamp(32px,6vw,65px)}
 @media(max-width:800px){.cobalt .hero-art,.cobalt .hero-copy{grid-area:auto;border:0}.cobalt .hero-art{order:-1}.cobalt .hero{min-height:0}.forest .hero-art{gap:12px}}
+
+/* Purpose-built base covers. Colors only reinforce the reading model. */
+.blue-console-title{position:relative;z-index:1;border-bottom:1px solid var(--line);padding:2px 0 7px;margin-bottom:7px;display:flex;justify-content:space-between;gap:6px;font-size:12px;font-weight:750}.blue-console-title span{color:#08705d;font-weight:650}.blue-teal .hero h1{line-height:1.15;letter-spacing:-.04em}
+.cobalt-ticks{z-index:1;position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;background:#fff8;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px;margin:8px 0;font:700 11px/1.4 ui-monospace,monospace;text-align:center}.cobalt-ticks span{height:59px;display:grid;align-content:end;justify-items:center;gap:2px}.cobalt-ticks i{display:block;width:62%;height:calc(var(--h) * 40px);background:var(--accent);opacity:.78}.cobalt-ticks span:last-child i{opacity:1}
+.forest-mast{display:flex;justify-content:space-between;gap:8px;max-width:340px;margin:0 auto 14px;padding:6px 0;border-bottom:1px solid var(--line);font:650 11px/1.35 ui-monospace,monospace;letter-spacing:.12em;color:var(--muted)}.forest .hero-copy>p{line-height:1.9;max-width:31em}

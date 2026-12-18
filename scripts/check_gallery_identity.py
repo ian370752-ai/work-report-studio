@@ -28,6 +28,11 @@ with sync_playwright() as p:
                 expect(page.locator('#referenceName')).to_have_text(ref['name'])
                 assert page.locator('#referenceDiagram rect').count() > 1
                 page.locator('#referenceArt button').click()
+            page.locator('#guideBtn').click()
+            expect(page.locator('#guideReferenceNotes dt')).to_have_count(5)
+            expect(page.locator('#guideReferenceNotes')).to_contain_text('字体字号')
+            expect(page.locator('#guideReferenceNotes')).to_contain_text(ref['name'])
+            page.locator('#guide form button').click()
             preview = page.frame_locator('#report')
             marker = preview.locator('.hero' if ident in ('blue-teal', 'cobalt', 'forest') else '#' + ident)
             expect(marker).to_be_visible()
