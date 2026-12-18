@@ -47,6 +47,7 @@ if not entries or len({row['id'] for row in entries}) != len(entries):
  raise SystemExit('Sample catalog must be nonempty with distinct IDs')
 presets=json.loads((ROOT/'skills/work-report-html/references/spacedesign-presets.json').read_text())
 source=(EX/'spacedesign.template.html').read_text()
+source=source.replace('</style>', (EX/'preset-identity.css').read_text()+'\n</style>',1)
 assert source.count('<body data-fixed="">')==1
 for p in presets:
  ident=p['id']
@@ -54,9 +55,17 @@ for p in presets:
  assert f'id="{ident}"' in source
  entries.append({**p, 'mood':[p['palette']], 'keywords':p.get('keywords',[])})
 assert len({row['id'] for row in entries}) == len(entries), 'Duplicate styles'
+refs=json.loads((EX/'style-references.json').read_text())
+assert set(refs)=={e['id'] for e in entries},'Each preset needs exactly one reference entry'
+assert len({r['mark'] for r in refs.values()})==len(refs),'Each preset needs a distinct design marker'
 for e in entries:
+ ref=refs[e['id']]
+ assert bool(ref.get('url')) != bool(ref.get('diagram'))
+ assert not ref.get('url') or ref['url'].startswith('https://')
+ e['reference']=ref
  if 'prompt' not in e:
   e['prompt']=f"制作离线中文版职场汇报，采用{e['name']}。{e['description']}先确认听众、内容改写权限和数据口径，提供代表性预览，确认后导出并验收。"
+ e['prompt']+=' 辨识点：'+ref['mark']
 # Group IDs are navigation-only; existing style anchors remain stable.
 groups=json.loads((EX/'categories.json').read_text())
 entries_by_id={e['id']:e for e in entries}
@@ -78,17 +87,17 @@ def cell(value):
  return str(value).replace('\\','\\\\').replace('|','\\|').replace('\n',' ').strip()
 
 index = [
- f'**{len(groups)} 大类、{len(entries)} 套风格。** 在线预览可跨类搜索、修改风格提示词并下载当前 HTML。',
+ f'**{len(groups)} 大类、{len(entries)} 套风格。** 在线预览可跨类搜索、修改风格提示词并下载当前 HTML。工具栏首位的「参考网站」可打开参考页；没有明确公开链接的样例会展示结构示意图，不冒充原站截图。',
  f'[字体样本馆]({gallery_url}#typography/zh)：中文标题和正文独立选字，支持按简称、字名和场景搜索；搭配英文和数字后可复制 CSS。',
  f'[布局参考]({gallery_url}#layouts/all)：查看不同页面结构、适用场景和不建议使用的情况。',
  f'[配色实验室]({gallery_url}#colors/all)：试配、自定义颜色并检查文字对比度。',
  f'[图标与组件库]({gallery_url}#components/all)：浏览、预览并复制常用汇报图标、组件和图表。',
  '',
- '| 一级分类 | 样例 | 适用场景 | 设计特点 |',
+ '| 一级分类 | 样例 | 适用场景 | 辨识点 |',
  '|:--|:--|:--|:--|',
 ]
 for row in entries:
- index.append(f'| {cell(row["categoryName"])} | [{cell(row["name"])}]({gallery_url}#{row["id"]}) | {cell(row["fit"])} | {cell(row["description"])} |')
+ index.append(f'| {cell(row["categoryName"])} | [{cell(row["name"])}]({gallery_url}#{row["id"]}) | {cell(row["fit"])} | {cell(row["reference"]["mark"])} |')
 index += ['', '<details>', '<summary>展开基础样例的预览截图和源码</summary>', '']
 suffix = ['</details>', '']
 pages[EX/'README.md']='\n'.join(gallery[:4] + index + gallery[4:] + suffix)

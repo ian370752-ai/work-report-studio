@@ -2,43 +2,43 @@
 
 样例使用同一份虚构材料，方便比较视觉。也可打开[在线样例目录](https://ian370752-ai.github.io/work-report-studio/)搜索和切换。
 
-**6 大类、29 套风格。** 在线预览可跨类搜索、修改风格提示词并下载当前 HTML。
+**6 大类、29 套风格。** 在线预览可跨类搜索、修改风格提示词并下载当前 HTML。工具栏首位的「参考网站」可打开参考页；没有明确公开链接的样例会展示结构示意图，不冒充原站截图。
 [字体样本馆](https://ian370752-ai.github.io/work-report-studio/#typography/zh)：中文标题和正文独立选字，支持按简称、字名和场景搜索；搭配英文和数字后可复制 CSS。
 [布局参考](https://ian370752-ai.github.io/work-report-studio/#layouts/all)：查看不同页面结构、适用场景和不建议使用的情况。
 [配色实验室](https://ian370752-ai.github.io/work-report-studio/#colors/all)：试配、自定义颜色并检查文字对比度。
 [图标与组件库](https://ian370752-ai.github.io/work-report-studio/#components/all)：浏览、预览并复制常用汇报图标、组件和图表。
 
-| 一级分类 | 样例 | 适用场景 | 设计特点 |
+| 一级分类 | 样例 | 适用场景 | 辨识点 |
 |:--|:--|:--|:--|
-| 轻盈产品 | [澄蓝协作](https://ian370752-ai.github.io/work-report-studio/#blue-teal) | 产品方案、跨团队项目进展 | 天蓝与青绿分工，左侧目录配轻卡片。 |
-| 轻盈产品 | [天蓝交付](https://ian370752-ai.github.io/work-report-studio/#feishu-download) | 项目收尾、材料总览、文档入口 | 居中结论、胶囊导航和五张大图标入口卡，按决策、证据和交付分区。 |
-| 轻盈产品 | [暖白拼页](https://ian370752-ai.github.io/work-report-studio/#notion) | 团队周报、协作进展、行动同步 | 暖灰底和模块白卡，摘要和任务可切换。 |
-| 轻盈产品 | [青蓝任务笺](https://ian370752-ai.github.io/work-report-studio/#workbuddy) | 周报、协作进展、下一步行动 | 淡青蓝底，按目标、观察、待决策组织任务。 |
-| 轻盈产品 | [晴空分色](https://ian370752-ai.github.io/work-report-studio/#rain) | 章节多的技术方案、长文档汇报 | 冷白底，彩色标签区分章节，可拖动周次查看走势。 |
-| 数据决策 | [钴蓝刻度](https://ian370752-ai.github.io/work-report-studio/#cobalt) | 经营复盘、增长实验、指标对照 | 钴蓝网格、紧凑大数字和高对比趋势图。 |
-| 数据决策 | [暖纸旁证](https://ian370752-ai.github.io/work-report-studio/#flint) | 管理层决策、结论需要追溯的报告 | 暖白三栏、墨蓝结论与可联动的橙色证据。 |
-| 数据决策 | [静蓝求证](https://ian370752-ai.github.io/work-report-studio/#quiet-blue) | 研究结论、方案答疑、证据型决策 | 极简蓝白首屏，中央提问，下方展开结论、依据与待验证项。 |
-| 数据决策 | [靛幕速览](https://ian370752-ai.github.io/work-report-studio/#indigo) | 管理层速读、效率项目复盘 | 靛紫封面配白色摘要卡，可键盘切换决策、指标、风险。 |
-| 数据决策 | [云带白瓷](https://ian370752-ai.github.io/work-report-studio/#ribbon) | 跨团队业务方案、平台能力与核心指标 | 斜向彩带只点缀封面，白卡集中呈现数字。 |
-| 纸感研究 | [松墨长读](https://ian370752-ai.github.io/work-report-studio/#forest) | 深度调研、季度回顾 | 深松绿封面、暖纸正文和细线分章。 |
-| 纸感研究 | [陶墨札记](https://ian370752-ai.github.io/work-report-studio/#claude) | 研究简报、风险研判、方案预审 | 米白与暖陶红，宋体标题配可展开的结论卡。 |
-| 纸感研究 | [亚麻图版](https://ian370752-ai.github.io/work-report-studio/#aesop) | 策略研究、运营观察、方法汇报 | 亚麻白配炭棕，短结论与研究图版左右对照。 |
-| 纸感研究 | [橡木索引](https://ian370752-ai.github.io/work-report-studio/#catalog) | 项目归档、系列复盘、知识沉淀 | 深绿阅览区、牛皮纸卡与可搜索抽屉。 |
-| 纸感研究 | [金签刊页](https://ian370752-ai.github.io/work-report-studio/#monocle) | 业务月报、行业观察、重点专题 | 报刊黄横条、宋体刊头和竖线分栏。 |
-| 工程技术 | [白格构图](https://ian370752-ai.github.io/work-report-studio/#vercel) | 架构评审、工程实施路径 | 细线黑白网格，以模块分开输入、验证和输出。 |
-| 工程技术 | [石墨工程录](https://ian370752-ai.github.io/work-report-studio/#codex) | 研发进度、功能交付、阶段验收 | 黑白主版和等宽清单，按需求、实现、验收呈现。 |
-| 工程技术 | [点阵红印](https://ian370752-ai.github.io/work-report-studio/#nothing) | 功能发布、产品规格、版本速览 | 浅灰点阵和等宽字，信号红只标关键状态。 |
-| 工程技术 | [暖砂变更簿](https://ian370752-ai.github.io/work-report-studio/#claude-code) | 技术变更、发布纪要、验收记录 | 暖砂封面搭深色记录窗，陶橙只点亮待关注项。 |
-| 工程技术 | [深蓝微光](https://ian370752-ai.github.io/work-report-studio/#night) | 研发成果、上线历程、技术复盘 | 深海蓝衬荧光绿状态，节点串起处理路径。 |
-| 工程技术 | [玄黑信号](https://ian370752-ai.github.io/work-report-studio/#resend) | 上线监控、接口变更、运行状态复盘 | 黑色画布、银白标题，翡翠绿只用于状态。 |
-| 战略全景 | [群青全景](https://ian370752-ai.github.io/work-report-studio/#ultramarine) | 年度战略、组织成果、多业务线总览 | 宽屏群青封面先讲方向，三张分区卡让读者直达战略、成果和执行。 |
-| 战略全景 | [橙脉矩阵](https://ian370752-ai.github.io/work-report-studio/#orange-matrix) | 集团战略、业务版图、跨团队协同复盘 | 暖橙点题的战略首屏，分组矩阵和三段里程碑区分经营结果、流程保障、下一步。 |
-| 战略全景 | [银灰标尺](https://ian370752-ai.github.io/work-report-studio/#polestar) | 性能指标、里程碑、阶段目标 | 冷灰直角、大号细字数字，以细线辅助对照。 |
-| 战略全景 | [银纹行记](https://ian370752-ai.github.io/work-report-studio/#rimowa) | 项目全景、阶段交付、年度成果 | 银白竖槽、宽字距编号，把交付读成一段旅程。 |
-| 创意叙事 | [象牙画册](https://ian370752-ai.github.io/work-report-studio/#maison) | 方案对比、改版前后、成果展陈 | 象牙白大字排版，蓝色对照尺切换基线与结果。 |
-| 创意叙事 | [黑幕分镜](https://ian370752-ai.github.io/work-report-studio/#a24) | 项目故事、代表案例、成果展映 | 宽画幅深色封面、直角排版和章节式叙事。 |
-| 创意叙事 | [黑字留影](https://ian370752-ai.github.io/work-report-studio/#trail) | 项目作品集、代表性案例开场 | 黑白粗体居中，指针只在封面带出证据卡。 |
-| 创意叙事 | [橙线巨字](https://ian370752-ai.github.io/work-report-studio/#kinetic) | 提案开场、战略观点、发布宣言 | 暖白实字、英文描边和单一信号橙。 |
+| 轻盈产品 | [澄蓝协作](https://ian370752-ai.github.io/work-report-studio/#blue-teal) | 产品方案、跨团队项目进展 | 左侧协作导览，右侧用两层任务面板把进展和待拍板事项分开。 |
+| 轻盈产品 | [天蓝交付](https://ian370752-ai.github.io/work-report-studio/#feishu-download) | 项目收尾、材料总览、文档入口 | 胶囊导航、居中结论、一排五张大图标入口卡。 |
+| 轻盈产品 | [暖白拼页](https://ian370752-ai.github.io/work-report-studio/#notion) | 团队周报、协作进展、行动同步 | 文档与任务分成两种可切视图，正文像工作页而非宣传页。 |
+| 轻盈产品 | [青蓝任务笺](https://ian370752-ai.github.io/work-report-studio/#workbuddy) | 周报、协作进展、下一步行动 | 把目标、观察和待决策排成行动收件箱，状态对应下一个动作。 |
+| 轻盈产品 | [晴空分色](https://ian370752-ai.github.io/work-report-studio/#rain) | 章节多的技术方案、长文档汇报 | 彩色章节索引与阅读进度条，把正文组织成一页文档导航。 |
+| 数据决策 | [钴蓝刻度](https://ian370752-ai.github.io/work-report-studio/#cobalt) | 经营复盘、增长实验、指标对照 | 把大尺寸核心数字提到封面左侧，再用高对比的六周趋势展开。 |
+| 数据决策 | [暖纸旁证](https://ian370752-ai.github.io/work-report-studio/#flint) | 管理层决策、结论需要追溯的报告 | 左侧是论点，右侧是可点的证据，引证像页边批注。 |
+| 数据决策 | [静蓝求证](https://ian370752-ai.github.io/work-report-studio/#quiet-blue) | 研究结论、方案答疑、证据型决策 | 居中段落与问答式求证栏，先说明判断，再打开证据。 |
+| 数据决策 | [靛幕速览](https://ian370752-ai.github.io/work-report-studio/#indigo) | 管理层速读、效率项目复盘 | 把结论、证据和限制放进收件箱式阅读窗，可切换查看。 |
+| 数据决策 | [云带白瓷](https://ian370752-ai.github.io/work-report-studio/#ribbon) | 跨团队业务方案、平台能力与核心指标 | 斜向流带贯穿首屏，并用可切换图表把注意力引到指标。 |
+| 纸感研究 | [松墨长读](https://ian370752-ai.github.io/work-report-studio/#forest) | 深度调研、季度回顾 | 刊头横线、窄栏正文和边注，阅读顺序像期刊，不像一组数据卡。 |
+| 纸感研究 | [陶墨札记](https://ian370752-ai.github.io/work-report-studio/#claude) | 研究简报、风险研判、方案预审 | 暖纸宋体和居中策论，细线折叠区把正文和验收条件分开。 |
+| 纸感研究 | [亚麻图版](https://ian370752-ai.github.io/work-report-studio/#aesop) | 策略研究、运营观察、方法汇报 | 说明文字与研究图版并排，细边框和亚麻留白拉开层次。 |
+| 纸感研究 | [橡木索引](https://ian370752-ai.github.io/work-report-studio/#catalog) | 项目归档、系列复盘、知识沉淀 | 可检索的木质卡匣是封面主角，结论像抽屉里的档案卡。 |
+| 纸感研究 | [金签刊页](https://ian370752-ai.github.io/work-report-studio/#monocle) | 业务月报、行业观察、重点专题 | 报刊刊头、正文纵线分栏和期号条，保留编辑出版感。 |
+| 工程技术 | [白格构图](https://ian370752-ai.github.io/work-report-studio/#vercel) | 架构评审、工程实施路径 | 几何网格与编号模块，把工作拆成输入、校验、输出。 |
+| 工程技术 | [石墨工程录](https://ian370752-ai.github.io/work-report-studio/#codex) | 研发进度、功能交付、阶段验收 | 工程工作区的文件树、代码式验收条目和交付阶段。 |
+| 工程技术 | [点阵红印](https://ian370752-ai.github.io/work-report-studio/#nothing) | 功能发布、产品规格、版本速览 | 点阵、规格铭牌与信号红，页面像一张硬件规格卡。 |
+| 工程技术 | [暖砂变更簿](https://ian370752-ai.github.io/work-report-studio/#claude-code) | 技术变更、发布纪要、验收记录 | 暖砂纸面套深色终端，变更、确认和验收按记录呈现。 |
+| 工程技术 | [深蓝微光](https://ian370752-ai.github.io/work-report-studio/#night) | 研发成果、上线历程、技术复盘 | 首屏放交付时间轨道，节点旁显示证据与状态。 |
+| 工程技术 | [玄黑信号](https://ian370752-ai.github.io/work-report-studio/#resend) | 上线监控、接口变更、运行状态复盘 | 首屏对着运行日志与状态信号读，后面再核对数据与流程。 |
+| 战略全景 | [群青全景](https://ian370752-ai.github.io/work-report-studio/#ultramarine) | 年度战略、组织成果、多业务线总览 | 宽幅总览区接三块业务入口，用战略、结果、执行组织叙事。 |
+| 战略全景 | [橙脉矩阵](https://ian370752-ai.github.io/work-report-studio/#orange-matrix) | 集团战略、业务版图、跨团队协同复盘 | 战略标题与可切换的业务矩阵，后接里程碑。 |
+| 战略全景 | [银灰标尺](https://ian370752-ai.github.io/work-report-studio/#polestar) | 性能指标、里程碑、阶段目标 | 工程标尺、技术规格块和大号等宽数字，让性能口径最醒目。 |
+| 战略全景 | [银纹行记](https://ian370752-ai.github.io/work-report-studio/#rimowa) | 项目全景、阶段交付、年度成果 | 竖向银纹、编号里程碑和留白展架，像在翻交付行记。 |
+| 创意叙事 | [象牙画册](https://ian370752-ai.github.io/work-report-studio/#maison) | 方案对比、改版前后、成果展陈 | 大字与版型刻度并置，用换装式控件切换基线和试点。 |
+| 创意叙事 | [黑幕分镜](https://ian370752-ai.github.io/work-report-studio/#a24) | 项目故事、代表案例、成果展映 | 电影宽画幅、分镜编号和章节字幕，把案例像三幕故事一样读。 |
+| 创意叙事 | [黑字留影](https://ian370752-ai.github.io/work-report-studio/#trail) | 项目作品集、代表性案例开场 | 留白海报和居中大字打底，桌面指针带出短暂的证据卡。 |
+| 创意叙事 | [橙线巨字](https://ian370752-ai.github.io/work-report-studio/#kinetic) | 提案开场、战略观点、发布宣言 | 大字不是卡片里的标题，而是首屏的主构图；其余表现退居旁白。 |
 
 <details>
 <summary>展开基础样例的预览截图和源码</summary>
