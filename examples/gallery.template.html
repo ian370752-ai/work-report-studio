@@ -14,6 +14,13 @@
 
 .reference-notes{display:grid;grid-template-columns:minmax(65px,.25fr) minmax(0,1fr);gap:4px 10px;font-size:12px;margin-block:10px;color:#405475}
 .reference-notes dt{font-weight:700}.reference-notes dd{margin:0}.guide{max-height:85vh;overflow:auto}
+
+.screen{position:relative}
+.preview-notice{position:absolute;inset:0 0 auto;z-index:4;display:flex;align-items:center;gap:7px 11px;flex-wrap:wrap;padding:10px 13px;background:#f4f8ff;color:#243f68;border-bottom:1px solid #c9d9f2;font-size:13px}
+.preview-notice a{white-space:nowrap;color:#234399}
+#plainOpen{display:none;white-space:nowrap;color:#234399}
+@media(max-width:760px){#plainOpen{display:inline-flex}.actions{row-gap:3px}}
+@media(max-width:425px){#plainOpen{font-size:10px}}
 </style></head><body>
 <div class="shell" id="shell">
 <aside class="rail primary" aria-label="一级导航">
@@ -28,22 +35,22 @@
   <div class="entryCount" id="count"></div><nav class="detailList" id="detailNav" aria-label="当前栏目的细项"></nav><p class="empty" id="empty" hidden>未找到匹配样例。</p>
 </aside>
 <div class="railHandle" id="resizeSecondary" role="separator" tabindex="0" aria-label="调整二级导航宽度" aria-orientation="vertical" aria-controls="detailNav" title="拖动调整二级导航宽度，双击恢复"></div>
-<main class="stage" aria-label="当前预览"><header class="top"><div class="heading"><h1 id="title">职场汇报样例</h1><p id="fit"></p></div><div class="actions" id="actions"><a class="pill" id="referenceLink" target="_blank" rel="noopener noreferrer" hidden>参考网站 ↗</a><button type="button" class="pill" id="referenceArtBtn" aria-haspopup="dialog" hidden>原创风格</button><button class="pill copy-link" type="button" id="copy">复制样例链接</button><button class="pill" type="button" id="guideBtn">风格提示词</button><a class="pill main" id="download">下载 HTML</a></div></header>
-<div class="screen"><iframe id="report" title="职场汇报样例" sandbox="allow-scripts"></iframe><div class="toolFrames" id="toolFrames" hidden></div></div></main></div>
+<main class="stage" aria-label="当前预览"><header class="top"><div class="heading"><h1 id="title">职场汇报样例</h1><p id="fit"></p></div><div class="actions" id="actions"><a class="pill" id="referenceLink" target="_blank" rel="noopener noreferrer" hidden>参考网站 ↗</a><button type="button" class="pill" id="referenceArtBtn" aria-haspopup="dialog" hidden>原创风格</button><button class="pill copy-link" type="button" id="copy">复制样例链接</button><button class="pill" type="button" id="guideBtn">风格提示词</button><a class="pill" id="plainOpen">直接打开</a><a class="pill main" id="download">下载 HTML</a></div></header>
+<div class="screen"><div class="preview-notice" id="previewNotice" role="status" hidden><span id="previewStatus">正在打开样例…</span><a id="previewFallback">直接打开样例</a></div><iframe id="report" title="职场汇报样例" sandbox="allow-scripts"></iframe><div class="toolFrames" id="toolFrames" hidden></div></div></main></div>
 <div id="announce" class="announce" role="status" aria-live="polite"></div>
 <dialog id="referenceArt" class="guide" aria-labelledby="referenceTitle"><form method="dialog"><button class="pill" type="submit" style="float:right">关闭</button></form><h2 id="referenceTitle">参考网站</h2><p id="referenceName"></p><p id="referenceTrait"></p><figure style="margin:0"><svg id="referenceDiagram" viewBox="0 0 130 103" role="img" aria-label="设计参考布局结构图"></svg><figcaption id="referenceCaption"></figcaption></figure></dialog>
 <dialog id="guide" class="guide"><form method="dialog"><button class="pill" type="submit" style="float:right">关闭</button></form><h2 id="guideTitle">风格提示词</h2><p id="guideFit"></p><p id="guideDesign"></p><dl id="guideReferenceNotes" class="reference-notes" aria-label="设计参考拆解"></dl><p>修改后可复制给你的 Agent，也可下载 HTML 继续改。</p><textarea id="guideText" aria-label="可编辑的风格提示词"></textarea><div><button id="copyGuide" class="pill main" type="button">复制当前提示词</button></div></dialog>
 <script id="presetSource" type="application/json">__DESIGN_TEMPLATE__</script>
 <script id="catalog" type="application/json">__CATALOG__</script>
 <script>
-(()=>{const $=id=>document.getElementById(id), entries=JSON.parse($('catalog').textContent),pack=JSON.parse($('presetSource').textContent), q=$('query'), f=$('report');
+(()=>{const $=id=>document.getElementById(id), entries=JSON.parse($('catalog').textContent), q=$('query'), f=$('report');
 const tools={
  typography:{title:'字体样本馆', icon:'M3 5h10M8 5v10m-3 0h6', sections:[['zh','中文字体','标题与正文'],['en','英文字体','英文标题与段落'],['num','数字字体','指标和金额'],['mix','混排预览','搭配并复制 CSS']]},
  layouts:{title:'布局参考',icon:'M3 4h12v12H3zM7 4v12m0-6h8',sections:[['all','全部布局'],['decision','决策汇报'],['data','数据分析'],['workflow','流程协作'],['research','专题研究'],['showcase','成果展示']]},
  colors:{title:'配色实验室',icon:'M3 5h12v10H3zM7 5v10m4-10v10',sections:[['all','全部配色'],['rational','理性'],['editorial','人文'],['bright','鲜明'],['dark','深色']]},
  components:{title:'图标与组件库',icon:'M3 4h5v5H3zM10 4h5v5h-5zM3 11h5v5H3zM10 11h5v5h-5z',sections:[['all','全部组件'],['icon','图标'],['decision','决策与进展'],['data','数据与图表']]}
 };
-const groups=new Map(), cache=new Map(), topLinks=new Map(), last=new Map();let current=null,loadedStyle=null,blob=null;
+const groups=new Map(), cache=new Map(), topLinks=new Map(), last=new Map();let current=null,loadedStyle=null,blob=null,previewTimer=null,previewReady=false;
 for(const e of entries){e.search=[e.name,e.fit,e.description,e.categoryName,e.categoryFit,e.reference.name,e.reference.mark,...e.mood,...(e.keywords||[])].join(' ').toLowerCase();if(!groups.has(e.category))groups.set(e.category,{id:e.category,title:e.categoryName,fit:e.categoryFit,entries:[]});groups.get(e.category).entries.push(e);}
 function anchor(className,href,text){const a=document.createElement('a');a.className=className;a.href=href;a.textContent=text||'';return a}
 function primaryAnchor(href,title){const a=anchor('primaryLink',href);a.title=title;const l=document.createElement('span');l.className='navTitle';l.textContent=title;a.append(l);return a}
@@ -62,7 +69,7 @@ function draw(){const dest=$('detailNav');dest.replaceChildren();if(!current)ret
  for(const [i,e] of shown.entries()){const a=detail('#'+e.id,i,e.name,words.length?e.categoryName+' · '+e.fit:e.fit);a.classList.add('style');if(e.id===current.id)a.setAttribute('aria-current','page');dest.append(a)}
 }
 function detail(href,i,name,description){const a=anchor('detailLink',href),n=document.createElement('span'),s=document.createElement('span'),b=document.createElement('b');n.className='num';n.textContent=String(i+1).padStart(2,'0');n.setAttribute('aria-hidden','true');b.textContent=name;s.append(b);if(description){const d=document.createElement('small');d.textContent=description;s.append(d)}a.append(n,s);return a}
-function routeTool(p){current={tool:p.id,section:p.section};const t=tools[p.id];topLinks.get(p.id).href='#'+p.id+'/'+p.section;$('shell').classList.add('tool-mode');f.hidden=true;$('report').setAttribute('aria-hidden','true');$('toolFrames').hidden=false;$('actions').hidden=true;
+function routeTool(p){current={tool:p.id,section:p.section};$('previewNotice').hidden=true;const t=tools[p.id];topLinks.get(p.id).href='#'+p.id+'/'+p.section;$('shell').classList.add('tool-mode');f.hidden=true;$('report').setAttribute('aria-hidden','true');$('toolFrames').hidden=false;$('actions').hidden=true;
  let frame=cache.get(p.id);if(!frame){frame=document.createElement('iframe');frame.id='studio-'+p.id;frame.dataset.studio=p.id;frame.title=t.title;frame.allow='clipboard-write';frame.src='./'+p.id+'.html?embed=1&view='+p.section;frame.addEventListener('load',()=>{if(current?.tool===p.id)post(frame,p.id,current.section)});cache.set(p.id,frame);$('toolFrames').append(frame);}
  for(const [name,it] of cache)it.hidden=name!==p.id;post(frame,p.id,p.section);$('title').textContent=t.title;$('fit').textContent='设计工具';document.title=t.title+'｜职场汇报样例';}
 function post(frame,id,section){try{frame.contentWindow.postMessage({type:'studio:section',studio:id,section},'*')}catch{}}
@@ -80,7 +87,27 @@ $('referenceArtBtn').onclick=()=>{
  $('referenceArt').showModal();
 };
 function routeStyle(){const e=entries.find(x=>'#'+x.id===location.hash)||entries[0];current=e;showReference(e.reference);last.set(e.category,e.id);$('shell').classList.remove('tool-mode');$('toolFrames').hidden=true;f.hidden=false;f.removeAttribute('aria-hidden');$('actions').hidden=false;$('title').textContent=e.name;$('fit').textContent=e.fit+' · '+e.description;document.title=e.name+'｜职场汇报样例';f.title=e.name+'｜职场汇报';
- if(loadedStyle!==e){loadedStyle=e;if(blob)URL.revokeObjectURL(blob);const html=e.html||pack.replace('<body data-fixed="">','<body data-fixed="'+e.id+'">').replace('<title>职场汇报风格样例</title>','<title>'+e.name+'｜职场汇报</title>');blob=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));f.src=blob;$('download').href=blob;$('download').download=e.name+'.html';}}
+ const link='./'+e.previewPath;$('plainOpen').href=link;$('previewFallback').href=link;$('download').href=link;
+ if(loadedStyle!==e){
+  loadedStyle=e;previewReady=false;clearTimeout(previewTimer);
+  $('previewStatus').textContent='正在打开样例…';$('previewNotice').hidden=false;f.src=link;
+  previewTimer=setTimeout(()=>{if(!previewReady&&current?.id===e.id){$('previewStatus').textContent='预览加载较慢，可以直接打开样例。';$('previewNotice').hidden=false}},3000);
+ }else if(!previewReady){$('previewNotice').hidden=false}
+}
+window.addEventListener('message',ev=>{
+ if(ev.source!==f.contentWindow||ev.data?.type!=='studio:preview-ready'||ev.data.id!==loadedStyle?.id)return;
+ previewReady=true;clearTimeout(previewTimer);$('previewNotice').hidden=true;
+});
+$('download').onclick=event=>{
+ const e=loadedStyle;if(!e||current?.id!==e.id)return;
+ try{
+  const pack=e.html?null:JSON.parse($('presetSource').textContent);
+  const html=e.html||pack.replace('<body data-fixed="">','<body data-fixed="'+e.id+'">').replace('<title>职场汇报风格样例</title>','<title>'+e.name+'｜职场汇报</title>');
+  if(blob)URL.revokeObjectURL(blob);
+  blob=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+  const a=document.createElement('a');a.href=blob;a.download=e.name+'.html';document.body.append(a);event.preventDefault();a.click();a.remove();
+ }catch{/* The link still opens the HTTPS preview if Blob downloads are unavailable. */}
+};
 function select(){const p=toolPath();if(p)routeTool(p);else routeStyle();for(const [id,l] of topLinks){const on=id===(current.tool||current.category);l.classList.toggle('active',on);if(on)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current');}draw();$('announce').textContent='已打开 '+$('title').textContent;if(innerWidth<=760){$('firstNav').querySelector('.active')?.scrollIntoView({block:'nearest',inline:'nearest'});$('detailNav').querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});}}
 window.addEventListener('message',e=>{const data=e.data,p=toolPath();if(!p||data?.type!=='studio:changed'||data.studio!==p.id||e.source!==cache.get(p.id)?.contentWindow||!tools[p.id].sections.some(x=>x[0]===data.section)||p.section===data.section)return;current.section=data.section;topLinks.get(p.id).href='#'+p.id+'/'+data.section;try{history.replaceState(null,'','#'+p.id+'/'+data.section)}catch{}draw();});
 q.addEventListener('input',draw);q.addEventListener('keydown',e=>{if(e.key==='Enter')$('detailNav').querySelector('a')?.click()});$('clear').onclick=()=>{q.value='';draw();q.focus()};

@@ -54,14 +54,18 @@ gallery=['# 职场汇报 HTML 样例', '', '样例使用同一份虚构材料，
 for t in themes:
  i=t['id']
  gallery += [f'### {t["name"]}', '', t['description'], '', '| 封面与决策 | 数据与正文 | 执行流程 |', '|:--:|:--:|:--:|', '| '+' | '.join(f'[![{label}]({i}/{file}.png)]({i}/{file}.png)' for label,file in [('封面','cover'),('数据','evidence'),('流程','workflow')])+' |','',f'[查看 HTML 源文件]({i}/report.html) · [下载 HTML（保存后用浏览器打开）](https://raw.githubusercontent.com/ian370752-ai/work-report-studio/main/examples/{i}/report.html)','']
-# Public Pages only receives this self-contained viewer and its explicit catalog.
+# Serve previews over normal URLs; keep the standalone export payload in the catalog.
 import re
 entries=[]
 for theme in themes:
  ident=theme['id']
  if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',ident):
   raise SystemExit(f'Invalid sample ID: {ident}')
- entries.append({**theme,'html':pages[EX/ident/'report.html']})
+ html=pages[EX/ident/'report.html']
+ preview_path=f'previews/{ident}.html'
+ ready=f'\nif(parent!==window)parent.postMessage({{type:"studio:preview-ready",id:{json.dumps(ident)}}},"*");'
+ pages[ROOT/'docs'/preview_path]=html.replace('</script>',ready+'</script>')
+ entries.append({**theme,'html':html,'previewPath':preview_path})
 if not entries or len({row['id'] for row in entries}) != len(entries):
  raise SystemExit('Sample catalog must be nonempty with distinct IDs')
 presets=json.loads((ROOT/'skills/work-report-html/references/spacedesign-presets.json').read_text())
@@ -70,11 +74,16 @@ source=source.replace('</style>', (EX/'preset-identity.css').read_text()+'\n'+po
 assert source.count('<body data-fixed="">')==1
 assert source.count('</script>')==1
 source=source.replace('</script>','\n'+polish_script([x['id'] for x in presets])+'\n</script>')
+preset_keys=[x['id'] for x in presets]
+launch="<script>(function(){var allowed=__PRESETS__,value=new URLSearchParams(location.search).get('style');document.body.setAttribute('data-fixed',allowed.indexOf(value)!==-1?value:'flint');})();</script>".replace('__PRESETS__',json.dumps(preset_keys,separators=(',',':')))
+ready='\nconst readyId=document.body.dataset.fixed;if(readyId){document.title=names[readyId]+"｜职场汇报";if(parent!==window)parent.postMessage({type:"studio:preview-ready",id:readyId},"*");}\n'
+browser_preview=source.replace('</script>',ready+'</script>',1).replace('<body data-fixed="">','<body data-fixed="">'+launch,1)
+pages[ROOT/'docs'/'previews'/'styles.html']=browser_preview
 for p in presets:
  ident=p['id']
  assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', ident)
  assert f'id="{ident}"' in source
- entries.append({**p, 'mood':[p['palette']], 'keywords':p.get('keywords',[])})
+ entries.append({**p, 'mood':[p['palette']], 'keywords':p.get('keywords',[]),'previewPath':'previews/styles.html?style='+ident})
 assert len({row['id'] for row in entries}) == len(entries), 'Duplicate styles'
 refs=json.loads((EX/'style-references.json').read_text())
 assert set(polish)==set(refs) and all(len(p)==12 for p in polish.values())
@@ -117,7 +126,7 @@ def cell(value):
  return str(value).replace('\\','\\\\').replace('|','\\|').replace('\n',' ').strip()
 
 index = [
- f'**{len(groups)} 大类、{len(entries)} 套风格。** 在线预览可跨类搜索、修改风格提示词并下载当前 HTML。每套样例的证据展示、流程图与中文/数字排版均按该风格处理。工具栏首位的「参考网站」可打开参考页；没有明确公开链接的样例，按钮显示「原创风格」，可查看版式示意图；这些样例默认按标题、正文和数字或标注收敛字体，必要时用第四类作少量强调；同一字体的字重与颜色变化、图标不计。每套的风格提示词旁列出布局、排版、标志元素和交互四项参考。',
+ f'**{len(groups)} 大类、{len(entries)} 套风格。** 在线预览可跨类搜索、修改风格提示词并下载当前 HTML。若内置浏览器没显示正文，可点「直接打开样例」。每套样例的证据展示、流程图与中文/数字排版均按该风格处理。工具栏首位的「参考网站」可打开参考页；没有明确公开链接的样例，按钮显示「原创风格」，可查看版式示意图；这些样例默认按标题、正文和数字或标注收敛字体，必要时用第四类作少量强调；同一字体的字重与颜色变化、图标不计。每套的风格提示词旁列出布局、排版、标志元素和交互四项参考。',
  f'[字体样本馆]({gallery_url}#typography/zh)：中文标题和正文独立选字，支持按简称、字名和场景搜索；搭配英文和数字后可复制 CSS。',
  f'[布局参考]({gallery_url}#layouts/all)：查看不同页面结构、适用场景和不建议使用的情况。',
  f'[配色实验室]({gallery_url}#colors/all)：试配、自定义颜色并检查文字对比度。',
