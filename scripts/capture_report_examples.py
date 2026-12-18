@@ -22,7 +22,7 @@ with sync_playwright() as p:
    page.route('http**/*',block)
    page.goto((folder/'report.html').as_uri())
    assert page.locator('h1').count()==1
-   assert page.locator('.metric').count()==3 and page.locator('.bar').count()==6
+   assert page.locator('.metric').count()==3 and (page.locator('.bar').count()==6 or page.locator('.deep-values li:visible, .deep-table tbody tr:visible').count()==6)
    assert page.locator('.node').count()==5 and page.locator('.edge').count()==5
    assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
    page.get_by_role('link',name='02 数据证据').click()

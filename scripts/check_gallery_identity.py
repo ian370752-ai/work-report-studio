@@ -30,7 +30,7 @@ with sync_playwright() as p:
                 page.keyboard.press('Escape')
                 expect(page.locator('#referenceArt')).not_to_be_visible()
             page.locator('#guideBtn').click()
-            expect(page.locator('#guideReferenceNotes dt')).to_have_count(5)
+            expect(page.locator('#guideReferenceNotes dt')).to_have_count(6)
             expect(page.locator('#guideReferenceNotes')).to_contain_text('字体字号')
             expect(page.locator('#guideReferenceNotes')).to_contain_text(ref['name'])
             page.keyboard.press('Escape')
@@ -38,6 +38,27 @@ with sync_playwright() as p:
             preview = page.frame_locator('#report')
             marker = preview.locator('.hero' if ident in ('blue-teal', 'cobalt', 'forest') else '#' + ident)
             expect(marker).to_be_visible()
+            expect(preview.locator('.deep-evidence-panel:visible')).to_have_count(1)
+            expect(preview.locator('.deep-phases:visible')).to_have_count(1)
+            expect(preview.locator('.deep-phase:visible')).to_have_count(4)
+            expect(preview.locator('.deep-flow-graphic:visible svg')).to_have_count(1)
+            numbers=preview.locator('.deep-evidence-panel:visible').inner_text()
+            for value in ('48','43','40','36','32','29'):
+                assert value in numbers, (ident,value)
+            toggle=preview.locator('.deep-data-toggle:visible')
+            if toggle.count():
+                toggle.click()
+                expect(toggle).to_have_attribute('aria-expanded','true')
+                expect(preview.locator('.deep-evidence-panel:visible .deep-table')).to_be_visible()
+                toggle.click()
+                expect(toggle).to_have_attribute('aria-expanded','false')
+            zoom=preview.locator('.deep-board-tools:visible').get_by_role('button',name='放大',exact=True)
+            if zoom.count():
+                zoom.click()
+                expect(preview.locator('.deep-board-output:visible')).to_have_text('125%')
+                preview.locator('.deep-board-tools:visible').get_by_role('button',name='适应宽度',exact=True).click()
+                expect(preview.locator('.deep-board-output:visible')).to_have_text('适应宽度')
+            expect(preview.locator('.deep-evidence-panel:visible')).to_have_css('animation-name','none')
             if ident == 'workbuddy':
                 for key, heading in [('evidence', '时效改善，效果仍需验证'), ('workflow', '规则分流，人工兜底'), ('summary', '采购异常处理试点复盘')]:
                     tab = preview.locator(f'[data-wb="{key}"]')
